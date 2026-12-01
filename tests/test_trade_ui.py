@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from broker.trade_ui import (TRADE_URL, check_before_submit, money, parse_panel, parse_preview, pick_suggestion, run_orders,
-                             should_accept)
+from broker.trade_ui import (TRADE_URL, check_before_submit, money, parse_panel, parse_preview, pick_suggestion, real_messages,
+                             run_orders, should_accept)
 
 # the stock panel text exactly as the real site showed it on 2026-11-27 for GOOGL
 REAL_PANEL = ("Symbol\nGOOGL\nVolume (current)\t17.490m\nDay's High ($)\t279.58\nDay's Low ($)\t270.03\n52 Week High ($)\t408.61\n"
@@ -55,15 +55,19 @@ def test_accept_rule():
     assert not should_accept([dict(status="stopped")]) and should_accept([])
 
 
+def test_the_cookie_banner_and_the_dialog_are_not_messages():
+    cookie = ("By clicking “Accept All Cookies”, you agree to the storing of cookies on your device to enhance site navigation, "
+              "analyze site usage, and assist in our marketing efforts. Cookies Settings Accept All Cookies")
+    dialog = "Preview Order Stock: Buy at Market UBER Quantity 45 Duration Day Only Estimated Price $65.70 SUBMIT ORDER"
+    fail = "Failed to execute trade: TypeError: Cannot destructure property 'data' of '(intermediate value)' as it is null."
+    assert real_messages([cookie, dialog, "", None]) == []
+    assert real_messages([fail, cookie, fail]) == [fail]
+
+
 # ---------------------------------------------------------------- the whole flow on a local stand-in page (no network, no account)
-def _edge_ok():
-    if importlib.util.find_spec("playwright") is None:
-        return False
-    return any(Path(p).exists() for p in (r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-                                          r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"))
-
-
-browser = pytest.mark.skipif(not _edge_ok(), reason="playwright or Microsoft Edge not installed")
+EDGE = any(Path(p).exists() for p in (r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+                                      r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"))
+browser = pytest.mark.skipif(importlib.util.find_spec("playwright") is None, reason="playwright not installed")
 FAKE = (Path(__file__).parent / "fake_trade_page.html").read_text(encoding="utf-8")
 
 
@@ -71,7 +75,10 @@ FAKE = (Path(__file__).parent / "fake_trade_page.html").read_text(encoding="utf-
 def edge():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch(channel="msedge", headless=True)
+        try:                                         # Edge on Windows; Playwright's own Chromium elsewhere (e.g. the Pi)
+            b = p.chromium.launch(channel="msedge", headless=True) if EDGE else p.chromium.launch(headless=True)
+        except Exception as e:
+            pytest.skip(f"no browser for the stand-in page: {e}")
         yield b
         b.close()
 
@@ -138,3 +145,44 @@ def test_a_stop_file_halts_before_the_next_order(site, tmp_path):
     stop.write_text("stop")
     res = run_orders(site, [order(), order(sym="AAPL", price=200.2)], stop_file=stop, log=lambda m: None)
     assert [r["status"] for r in res] == ["stopped"]
+
+
+# ---------------------------------------------------------------- what the real site did on 2026-11-30
+def _set(site, **kv):
+    site.open_trade()
+    for k, v in kv.items():
+        site.page.evaluate(f"sessionStorage.setItem({k!r}, {str(v)!r})")
+
+
+def _placed(site):
+    return int(site.page.evaluate("sessionStorage.getItem('placed') || 0"))
+
+
+@browser
+def test_a_silent_success_after_a_slow_submit_is_submitted_and_the_cookie_banner_is_ignored(site):
+    _set(site, silent_ok=1, submit_delay=4000)                          # the button spins 4 s, then the dialog closes with no message
+    res = run_orders(site, [order()], log=lambda m: None)
+    assert res[0]["status"] == "submitted" and "ookie" not in res[0]["detail"] and _placed(site) == 1
+
+
+@browser
+def test_the_sites_failed_to_execute_glitch_is_retried_once(site):
+    _set(site, fail_next=1, silent_ok=1)
+    lines = []
+    res = run_orders(site, [order()], log=lines.append)
+    assert res[0]["status"] == "submitted" and "retry" in res[0]["detail"] and "first try: Failed to execute" in res[0]["detail"]
+    assert _placed(site) == 1 and any("retry" in m for m in lines)
+
+
+@browser
+def test_a_second_failure_is_an_error_and_nothing_is_bought(site):
+    _set(site, fail_next=2, silent_ok=1)
+    res = run_orders(site, [order()], log=lambda m: None)
+    assert res[0]["status"] == "error" and _placed(site) == 0 and not should_accept(res)
+
+
+@browser
+def test_a_slow_suggestion_list_still_finds_the_ticker(site):
+    _set(site, sugg_delay=3500)                                         # ETN was missed once when the list took longer than 2 s
+    res = run_orders(site, [order()], log=lambda m: None)
+    assert res[0]["status"] == "submitted"

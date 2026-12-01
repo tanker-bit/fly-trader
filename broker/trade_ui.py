@@ -39,6 +39,13 @@ SEL = dict(
 )
 SIDES = {"BUY": "Buy", "SELL": "Sell"}
 ERROR_WORDS = re.compile(r"error|insufficient|not enough|unable|failed|rejected|not allowed|invalid", re.I)
+# Seen on the real site 2026-11-30: a successful SUBMIT closes the preview dialog and shows no message at all; a failure shows a red
+# banner "Failed to execute trade: TypeError: Cannot destructure property 'data' of '(intermediate value)' as it is null." above the
+# form. That failure is the site's own glitch (DVA: nothing was bought), so such an order is tried once more.
+RETRY_WORDS = re.compile(r"failed to execute trade", re.I)
+NOT_A_MESSAGE = re.compile(r"accept all cookies|cookies settings|^preview order\b", re.I)    # the cookie banner, the dialog itself
+SUBMIT_WAIT = 20.0         # seconds to wait for the dialog to close after SUBMIT ORDER (the button spins for a few seconds)
+SUGGEST_WAIT = 8.0         # seconds to wait for the exact ticker to show up in the suggestions (ETN was missed once at 2 s)
 DEFAULT_PROFILE = Path("..") / "data_live" / "edge_profile"
 
 
@@ -131,6 +138,16 @@ def check_before_submit(order: dict, panel: dict, pv: dict, buying_power: float 
     return None
 
 
+def real_messages(texts: list) -> list:
+    """Page texts that are a message about the order: drops the cookie banner and the preview dialog's own text, keeps the order."""
+    out = []
+    for t in texts:
+        t = " ".join((t or "").split())
+        if t and not NOT_A_MESSAGE.search(t) and t not in out:
+            out.append(t[:300])
+    return out
+
+
 def should_accept(results: list) -> bool:
     """Accept the day's policy memory when nothing went wrong: every order was submitted or skipped by a guard."""
     return all(r["status"] in ("submitted", "skipped") for r in results) and (
@@ -200,10 +217,18 @@ class TradeSite:
         box.click()
         box.fill("")
         box.type(sym, delay=90)
-        self.wait(2)
+        self.wait(1)
         opts = self.page.locator(SEL["options"])
-        texts = [opts.nth(i).inner_text().replace("\n", " | ") for i in range(min(opts.count(), 15))]
-        k = pick_suggestion(texts, sym)
+        deadline = time.monotonic() + SUGGEST_WAIT                    # the list can be slow: wait for the exact ticker, not a fixed time
+        while True:
+            try:
+                texts = [opts.nth(i).inner_text().replace("\n", " | ") for i in range(min(opts.count(), 15))]
+            except Exception:                                          # the list was redrawn while it was read
+                texts = []
+            k = pick_suggestion(texts, sym)
+            if k is not None or time.monotonic() > deadline:
+                break
+            self.page.wait_for_timeout(500)
         if k is None:
             raise LookupError(f"the game offers no exact match for {sym} (suggestions: {texts[:5]})")
         opts.nth(k).click()
@@ -262,22 +287,31 @@ class TradeSite:
             self.wait()
 
     def submit(self) -> str:
-        """Press SUBMIT ORDER and return whatever message the page shows next ('' if none)."""
+        """Press SUBMIT ORDER, wait until the site has answered (the dialog closes), and return its message ('' = none = success).
+        If the dialog is still open after SUBMIT_WAIT seconds the result is unknown: an error is returned (never retried)."""
         s = self.page.locator(SEL["submit"]).first
         if not re.search(r"submit", s.inner_text(), re.I):
             raise SiteChanged(f"the submit button reads {s.inner_text()!r}")
         s.click()
-        self.wait(3)
+        try:
+            self.page.wait_for_selector(SEL["dialog"], state="hidden", timeout=SUBMIT_WAIT * 1000)
+            closed = True
+        except Exception:
+            closed = False
+        self.wait(1)                                                   # a banner can appear just after the dialog closes
         self.mirror(self.page, force=True)
-        msgs = []
-        for sel in ('[role="alert"]', ".v-snackbar", '[role="dialog"]', ".v-overlay__content"):
+        texts = []
+        for sel in ('[role="alert"]', ".v-snackbar", ".v-alert", '[role="dialog"]', ".v-overlay__content"):
             for x in self.page.locator(sel).all():
                 try:
-                    t = " ".join(x.inner_text().split())
+                    if x.is_visible():
+                        texts.append(x.inner_text())
                 except Exception:
                     continue
-                if t and t not in msgs:
-                    msgs.append(t[:300])
+        msgs = real_messages(texts)
+        if not closed:
+            msgs.insert(0, f"error: no answer from the site {SUBMIT_WAIT:.0f} s after SUBMIT ORDER (the dialog stayed open); "
+                           "check Order Status before trading this symbol again")
         return " / ".join(msgs)
 
 
@@ -315,8 +349,27 @@ def run_orders(site, orders: list, preview_only=False, max_drift=0.05, stop_file
             else:
                 msg = site.submit()
                 site.shot(f"{o['game_symbol']}_submitted")
-                bad = ERROR_WORDS.search(msg or "")
-                results.append(dict(row, status="error" if bad else "submitted", detail=msg or "no message shown"))
+                if RETRY_WORDS.search(msg or ""):                          # the site's own glitch: nothing was bought; once more
+                    log(f"    retry  {o['side']:<4} {int(o['shares']):>6} {o['game_symbol']:<7} after: {msg[:90]}")
+                    first = msg
+                    site.page.wait_for_timeout(3000)
+                    site.open_trade()
+                    panel = site.enter(o)
+                    pv = site.preview()
+                    row.update(bid=panel.get("bid"), ask=panel.get("ask"), est_price=pv.get("est_price"), est_total=pv.get("est_total"))
+                    why = check_before_submit(o, panel, pv, site.buying_power(), max_drift)
+                    if why:
+                        site.back_out()
+                        status, detail = "error", f"{first} / the retry was not submitted: {why}"
+                    else:
+                        msg = site.submit()
+                        site.shot(f"{o['game_symbol']}_retry_submitted")
+                        status = "error" if ERROR_WORDS.search(msg or "") else "submitted"
+                        detail = (f"retry: {msg}" if msg else "submitted on the retry") + f" (first try: {first})"
+                else:
+                    status = "error" if ERROR_WORDS.search(msg or "") else "submitted"
+                    detail = msg or "no message (the dialog closed)"
+                results.append(dict(row, status=status, detail=detail))
         except LookupError as e:
             results.append(dict(row, status="skipped", detail=str(e)))
         except (SiteChanged, NotSignedIn):
