@@ -110,3 +110,11 @@ Treat positive stock results as upper bounds. The fix is a survivorship-free uni
 ## Disclaimer
 
 For research and education only. Not investment advice. Backtests are not predictions. Past performance, simulated or not, does not guarantee future results.
+
+## Third-party code
+
+`third_party/investopedia_simulator_api/` is a **modified copy** of
+[dchrostowski/investopedia_simulator_api](https://github.com/dchrostowski/investopedia_simulator_api)
+by Dan Chrostowski, used under the MIT License (see the `LICENSE` file in that folder).
+It has been changed for this project. Its saved logins, tokens, keys and browser profile
+were removed before publishing.
