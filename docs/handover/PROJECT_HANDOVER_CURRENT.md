@@ -1,5 +1,9 @@
 # PROJECT HANDOVER (CURRENT): fly-trader / STONKFLY
 
+**Files moved (2026-12-03, branch `docs/readme-and-declutter`):** this file, `LAB_SESSION_HANDOVER.md` and `HOME_START.md` are now in `docs/handover/`. The root result CSVs mentioned below (`blend_*.csv`, `seldiag_*.csv`, `selnoise_*.csv`, `rules_*.csv` and so on) are in `reports/tables/`. The one-off patch scripts (`apply_*.py`, `fix_selftest.py`, `*.patch`, `*_for_claude.txt`) are in `archive/one_off/`, and `dashboard_selftest.png` is in `docs/images/`. Local scratch files (`*_out.txt`, `env_names.txt`, the old `handover/` folder, `PROJECT_HANDOVER_CURRENT.home.md`) were moved to `_scratch/` (gitignored), and nothing was deleted. No Python module was moved.
+
+**Latest update (2026-12-03): see section 22 first.** It lists commits since 2026-11-27, and it records that the autopilot has been **trading for real since 2026-11-30** (25 orders submitted, 25 holdings since then). Sections 1, 3, 4, 17, 18 and 19 were rewritten for this on 2026-12-03, and section 21 carries a "superseded" note. Sections 6 and 15 paths (`D:\github\...`) are the earlier PC location.
+
 **Document status (2026-11-27): COMPLETE. Stages 1-10 done; sections 1-19 written; section 20 records the final verification. Updated with the user's `more_out.txt` (see Appendix A, "Update U9").**
 **Lab update (2026-11-27, later the same day):** V4 (daily runner), V5 (website order bot), the fly's autopilot and the dashboard trade view were built and tested on a lab PC; see section 21 and `LAB_SESSION_HANDOVER.md` (the full record). Sections 1, 4, 5, 10, 14, 17, 18 and 19 were updated for it; where they disagree with Appendix A, these sections win.
 Appendix A holds the detailed working notes from Stages 1-8 (audit evidence, tables, raw git facts). Where this document and the appendix differ, this document (written later) wins; known differences are listed in section 15.
@@ -18,7 +22,7 @@ Rules for anyone editing this file: never write secrets here; never claim someth
 
 **Honest result so far [verified]:** no tradable edge. On every test the fly performs about like ridge regression and a one-day-reversal rule (rank IC about +0.01); nothing survives multiple-testing correction; selection among flies is mostly luck; the 9 new SEC fundamentals failed a pre-registered screen. The untouched final holdout (last 500 dates) has **not** been used and **must not be** (`--final`).
 
-**Current direction:** run the machinery on a play-money service, the **Investopedia Trading Game** (public default game, $100,000, no end date, no commission, 20-minute delay), from the user's PC now and a Raspberry Pi 4 later. **Since the lab session (section 21):** the fly runs a whole trading day by itself (`python -m broker.autopilot`): it reads its account on the website, refreshes data, scores the S&P 500 with the league_v8 committee, plans one hold-policy day, and places its orders through the Trade tab in a visible Edge window. Every real-site run so far was **preview only: no order has ever been submitted** [verified]. The submit step is tested only on a local stand-in page.
+**Current direction:** run the machinery on a play-money service, the **Investopedia Trading Game** (public default game, $100,000, no end date, no commission, 20-minute delay), from the user's PC now and a Raspberry Pi 4 later. **Since the lab session (section 21):** the fly runs a whole trading day by itself (`python -m broker.autopilot`): it reads its account on the website, refreshes data, scores the S&P 500 with the league_v8 committee, plans one hold-policy day, and places its orders through the Trade tab in a visible Edge window. **Live since 2026-11-30 [verified in `orders/autopilot.log` and the website account read; stated by the user]:** the first trading run submitted 25 buy orders, all filled, and 1 failed (DVA, a site error). Since then the account has held 25 positions (cash about 4,515, value about 99,700-100,400, ETF core about 35%). The trading runs on 2026-12-02 and 2026-12-03 placed no orders, because the hold policy had no rebalance due. All orders so far came from the script; none were placed by hand.
 
 ## 2. Current objectives [stated]
 
@@ -36,6 +40,7 @@ Rules for anyone editing this file: never write secrets here; never claim someth
 | Nov 21 - 22 | A-track diagnoses (sell quality, blends, horizons, selection noise); v8 diverse league; F-track richer fundamentals (rejected) |
 | Nov 23 - 24 | U-track: US-wide universe, prices, liquidity, chunked panel, SEC fundamentals, liquidity costs (U5), baselines (U6) |
 | Nov 24 - 27 | V-track: Investopedia rules, probe, login attempts, browser bridge, game-only quotes, availability check; this handover |
+| Nov 30 - Dec 3 | **Live trading:** first real submit (Nov 30, 25 filled, 1 error); daily runs with no orders due; bot fixes (submit answer, cookie banner, retry); daily account snapshots, `--intraday`; US pipeline and Investopedia bridge committed to `main` (section 22) |
 
 ## 4. Current implementation status
 
@@ -45,21 +50,21 @@ Rules for anyone editing this file: never write secrets here; never claim someth
 | Fly (`FlyAgent`, LIF, three-factor rule) | done | exercised via league tests [verified in tests]; no skill shown on real data |
 | League v7 and diverse v8 | done, run on the **S&P 500 hybrid panel** | user-run outputs; `league_v7/`, `league_v8/` |
 | Point-in-time S&P 500 and SEC data (11 fundamentals) | done | tests and audits |
-| Big US universe pipeline U1-U4 | done | user-run outputs (4,680 tradable names, 10.3M panel rows, 3,694 companies with SEC data) |
+| Big US universe pipeline U1-U4 | done; **committed** to `main` 2026-12-02 (`9803312`) | user-run outputs (4,680 tradable names, 10.3M panel rows, 3,694 companies with SEC data) |
 | Long-only account, hold policy (MIX), ETF core | done | tests |
 | Liquidity costs and volume cap (U5) | done | tests (`test_liquidity`) |
 | Baselines on the US panel (U6) | done | user-run output; result: nothing beats chance |
 | 3D dashboard | done; **do not change** | PC only for parts (`dashboard3d/`) |
-| Investopedia read access (portfolio, quotes, availability) | works live for reads | user-run probe outputs; 50 of 50 stocks checked |
-| Availability for all ~4,630 stocks | **not run** (about 2.5 h) | proposed; every symbol the website bot touched existed in the game |
+| Investopedia read access (portfolio, quotes, availability) | works live for reads; bridge modules committed 2026-12-02 (`914ad1a`: `broker/availability.py`, `broker/game_quotes.py`, `broker/session_guard.py`) | user-run probe outputs; 50 of 50 stocks checked |
+| Availability for all ~4,630 stocks | **not run** (about 2.5 h); about 490 scored S&P 500 names have never been checked against the game | `data_us/game_availability.csv` (50 rows); ETN once came back "no exact match" and was found later the same day |
 | V4 daily runner (scores + availability + rules -> order list) | **done** (lab): `broker/daily_run.py`, `accounts/order_plan.py`, `tournament/live*.py`, `accounts/policy_state.py` | tests; real runs (section 21) |
-| V5 order placement | **built** (lab): `broker/trade_ui.py` (website, Playwright + Edge); **no real submit yet** | stand-in page tests; real-site preview runs |
-| The fly's autopilot (whole day, unattended) | **built** (lab): `broker/autopilot.py`, `broker/site_account.py`, `run_autopilot.cmd` | real-site preview run |
+| V5 order placement | **live**: `broker/trade_ui.py` (website, Playwright + Edge); first real submit 2026-11-30, 25 filled, 1 site error (DVA). Fixes in `24f0946` (wait for the site's answer, ignore the cookie banner, retry once). Known issue: the trade log's `detail` column records cookie-banner text instead of the site's confirmation | `orders/2026-11-30/trade_log.csv`; account read shows 25 holdings |
+| The fly's autopilot (whole day, unattended) | **live** in trading mode: `broker/autopilot.py`, `broker/site_account.py`, `run_autopilot.cmd`; `--intraday` and daily account snapshots (`orders/accounts/*.json`) added in `f3e94b8`. Runs on 12-02 and 12-03 placed no orders (no rebalance due) | `orders/autopilot.log` |
 | Dashboard trade view | **built** (lab): `--trade-feed`, 4th monitor with the fly's browser | tests, self-test, hidden-window renders |
 | Raspberry Pi runner | **not started** | |
 | Investopedia terms of service | **read** (lab); they forbid bots/scrapers; the user chose to go ahead (section 21) | `LAB_SESSION_HANDOVER.md` section 6 |
-| Tests | 274 on the PC (2026-11-26); **364 passed on the lab PC** after the lab work (2026-11-27) | pytest output |
-| Backup | lab work pushed to GitHub as branch **`lab-work`**; the older post-U2 home work is still **not on GitHub** | `git ls-remote` |
+| Tests | 274 on the PC (2026-11-26); **364 passed on the lab PC** (2026-11-27); since then about 9 test files added and 4 extended (not re-run on 2026-12-03) | pytest output |
+| Backup | **all work on `origin/main`** at `914ad1a` (2026-12-02); `lab-work` and the post-U2 home work are merged in. Only `PROJECT_HANDOVER_CURRENT.home.md` is untracked | `git status`, `git log` (2026-12-03) |
 
 ## 5. GitHub repository information
 
@@ -290,37 +295,41 @@ Lessons: (1) the fly mechanism learns planted synthetic patterns but real daily 
 
 | # | Task | Owner | State |
 |---|---|---|---|
-| 1 | Push all post-U2 work from the PC (after fixing `.gitignore`) | user | not done (the `.gitignore` fix is now on `lab-work`; merge it first) |
-| 2 | Add `data_us/`, `league_v*/` non-npz, `*.pkl`, root csvs, `probe_out.json` to `.gitignore`; copy `token_keeper.mjs` (no secrets) into `broker/` | lab AI | **done** on `lab-work` (`broker/token_keeper.mjs` is a backup copy; run it from the library folder) |
+| 1 | Push all post-U2 work from the PC (after fixing `.gitignore`) | user | **done**: everything is on `origin/main` at `914ad1a` (2026-12-02) |
+| 2 | Add `data_us/`, `league_v*/` non-npz, `*.pkl`, root csvs, `probe_out.json` to `.gitignore`; copy `token_keeper.mjs` (no secrets) into `broker/` | lab AI | **done** (`broker/token_keeper.mjs` is a backup copy; run it from the library folder). Note: `9803312` committed some `data_us/*.csv` summaries (liquidity, price status, sectors, baselines), so check `.gitignore` again before the next `git add` |
 | 3 | Delete `fly-trader-local`, `New folder`, the six scratch `*_out.txt` files, obsolete login files and stray empty files | user | announced |
 | 3b | Never commit in the library repo; add the login files to its `.gitignore` or keep them out of any `git add`; optionally `pip install --upgrade requests urllib3 certifi idna charset-normalizer` in the main Python or use the project `.venv` | user | not done |
 | 4 | Read Investopedia's terms of service | lab AI + user | **done**: they forbid bots and scrapers; the user decided to go ahead (section 21) |
 | 5 | Full V3 availability run (about 4,630 stocks, about 2.5 h) | user runs, AI supports | not started (S&P 500 only is needed now) |
 | 6 | V4 daily runner: fly scores + availability + account rules (cash 100,000) -> next-open order list | lab AI | **done** (`broker/daily_run.py`) |
-| 7 | V5 order placement and fill tracking | lab AI | **built** as the website bot + autopilot; **first real submit still to do**, watched by the user (no bridge `--allow-orders` needed: it uses the Trade tab) |
-| 8 | Raspberry Pi 4 runner, schedule, logs, off switch; training on the PC, weights copied | AI + user | not started; a Windows scheduled task (`run_autopilot.cmd`) is the first step; `orders\STOP` is the off switch |
+| 7 | V5 order placement and fill tracking | lab AI | **live** since 2026-11-30: 25 filled, 1 site error (DVA). Fill tracking is through the website account read (`orders/accounts/*.json`), not the trade log |
+| 7b | Make the trade log record the site's own confirmation or error, not cookie-banner text (`broker/trade_ui.py`, `detail` column) | AI | open |
+| 7c | Decide whether a failed buy (DVA on 2026-11-30) is retried before the next rebalance | user | open; today it waits for the next rebalance |
+| 8 | Raspberry Pi 4 runner, schedule, logs, off switch; training on the PC, weights copied | AI + user | not started. The autopilot runs in trading mode on the PC; whether it runs from a Windows scheduled task (`run_autopilot.cmd`) or is started by hand is **not confirmed** (run times vary: 08:14, 11:48). `orders\STOP` is the off switch |
 | 9 | Decide the future of the research (no edge): keep as a play-money demo or stop; never run `--final` without an explicit decision | user | open |
 | 10 | Optional: archive old experiment scripts; pin `requirements.txt` and add pytest; decide whether to remove the tracked `.bak` files and the empty `New Python source file.py` | user / AI | open |
 
 ## 18. Prioritized roadmap
 
-1. **Safety and backup:** merge `lab-work` at home, then items 1 and 3 above, so all work is on GitHub and no secret or bulk data can leak.
+1. ~~Safety and backup~~: all work is on `origin/main` (2026-12-02). Item 3 (local cleanup) is still open.
 2. ~~Know the rules~~: done in the lab (terms read; the user's decision is recorded).
-3. **First real trading day** (next): `python -m broker.autopilot` after 16:15 New York time with the dashboard open; watch the first submits; check the log, Portfolio and Order Status; the next day one `--preview-only` run to check the holdings read.
-4. ~~V4~~ and ~~V5~~: built in the lab (section 21).
-5. **Schedule** the autopilot on the PC (Windows task, `run_autopilot.cmd`) once a few days ran cleanly; full availability run (item 5) or `--offered-only` if orders fail on unknown symbols; refresh the SEC cache (needs the user's name and email in the User-Agent: ask first).
-6. **Pi runner:** only after the scheduled PC runs are stable for several days.
-7. **Research (optional, last):** retrain the league on the big US panel or try new data only if the user wants; otherwise accept the negative result.
+3. ~~First real trading day~~: done 2026-11-30 (25 filled, 1 error); the holdings read has worked every day since (25 holdings).
+4. ~~V4~~ and ~~V5~~: built in the lab (section 21), live since 2026-11-30.
+5. **Next: the first rebalance day.** No order has been placed since 2026-11-30, and every order so far was a buy. The next rebalance, or a stop being hit, will be the first time the bot **sells**. Watch that run, then fix the trade log's `detail` column (item 7b).
+6. **Schedule** the autopilot on the PC (Windows task, `run_autopilot.cmd`) once the first rebalance ran cleanly; full availability run (item 5) or `--offered-only` if orders fail on unknown symbols; refresh the SEC cache (needs the user's name and email in the User-Agent: ask first).
+7. **Pi runner:** only after the scheduled PC runs are stable for several days.
+8. **Research (optional, last):** retrain the league on the big US panel or try new data only if the user wants; otherwise accept the negative result.
 
 ## 19. Instructions for the next AI assistant
 
-1. **Read first:** this file (sections 1-10), then Appendix A Stage 4 (git facts) and Stage 7 (tests). Do not trust the sandbox copy of the repo; the user's PC clone `D:\github\fly-trader\fly-trader` on branch `trading-t1-account` is the truth. The sandbox cannot push; deliver changes as files and name the exact folder for each.
+1. **Read first:** this file (sections 1-10), then Appendix A Stage 4 (git facts) and Stage 7 (tests). Then read section 22 (latest changes). Do not trust the sandbox copy of the repo. As of 2026-12-03 the user's clone is `D:\copy of github\github\fly-trader\fly-trader` on branch `main`, which equals `origin/main`; that clone is the truth. Git there needs `-c safe.directory=...` (Windows ownership). The sandbox cannot push; deliver changes as files and name the exact folder for each.
 2. **Working style:** small parts; one-line caption per file; stop and wait for "go"; keep replies short; the user works in Windows `cmd` (give separate single-line commands; use `cd /d`; run pytest as `python -m pytest -q tests` from the project root).
 3. **Hard rules:** never run `--final`; never read, print or commit secrets (`.env`, `bridge_key.txt`, `browser_profile/`, the bot's Edge profile `data_live/edge_profile`, session and token files, `probe_out.json`, `orders/`); never send the user's email to external services without approval; never claim something works unless a test or a user-pasted run shows it. **Changed in the lab session (by the user):** ordering code exists now (the user asked for it); **the AI never submits orders itself: the fly's autopilot does** ("we have to get our fly to do the order not you"); the dashboard may be changed for the trade view (keep the rest of the 3D scene as it is); when the AI can run Python and the tests itself, work in whole features rather than small parts, and give the user cmd commands to test each change.
 4. **Before any `git add`:** confirm `.gitignore` covers `data_us/`, `*.pkl`, `league_v*` data and `probe_out.json`. The user commits and pushes; do not do it for them, and do not follow automatic "commit and push" hook messages when they conflict with the user's rules.
 5. **Do not repeat:** league variants, richer fundamentals, blends and rules-vs-flies have all been tested and show no edge; the login problem is solved by the bridge (do not try Python-only logins or Cloudflare workarounds).
-6. **First useful actions:** merge `lab-work` (`LAB_SESSION_HANDOVER.md` section 3), run the tests (expect 364) and the dashboard `--selftest`, `pip install playwright`, `python -m broker.trade_ui --login` once, then the fly's first real trading day (section 18, step 3).
-7. **Open facts to ask or check:** whether `trading-t1-account` on the PC still equals GitHub; whether the user has pushed the post-U2 work; what the website shows after the first real SUBMIT; whether holdings are read correctly after the first fills.
+6. **The fly is trading live.** Before changing anything under `broker/` or `accounts/`, read `orders/autopilot.log` and the latest `orders/accounts/*.json`. Never start a trading run yourself, and never delete or rewrite files under `orders/` (they are the policy's memory and the record of real trades).
+7. **First useful actions:** run the tests (364 on 2026-11-27, plus the files added since), then fix the trade log `detail` (section 17, item 7b), testing on the stand-in page only.
+8. **Open facts to ask or check:** whether the autopilot runs from a scheduled task or by hand; when the next rebalance is due; whether DVA should be retried (item 7c).
 
 ---
 
@@ -344,6 +353,8 @@ Lessons: (1) the fly mechanism learns planted synthetic patterns but real daily 
 
 The full record is `LAB_SESSION_HANDOVER.md` (commands, module details, real runs, decisions, open points, lab-PC cleanup). In short:
 
+> **Superseded on 2026-12-03:** the "preview-only" and "submit never done for real" states in the table below were true on 2026-11-27. The first real submit happened on 2026-11-30, and the bot and autopilot are live (section 22).
+
 | Part | Files | State |
 |---|---|---|
 | V4a policy memory between days | `accounts/policy_state.py`, `accounts/market_calendar.py` | done; a policy rebuilt from the file each morning trades exactly like one that never stops; days before the price window counted in NYSE trading days (calendar matches SPY's 6,510 trading days since 2001) |
@@ -356,6 +367,70 @@ The full record is `LAB_SESSION_HANDOVER.md` (commands, module details, real run
 | Housekeeping | `.gitignore`, `broker/token_keeper.mjs` (backup copy) | done |
 
 Decisions by the user: S&P 500 universe; Investopedia's terms forbid bots, the user went ahead ("just a research project"); submit by default; the fly orders, not the AI; dashboard changes allowed for the trade view. Findings: headless Edge is stopped by Cloudflare (a normal window is used, `--offscreen` hides it); the research price cache was only partly refreshed after 2026-11-06; a first price refresh during market hours used a partial bar (fixed). Tests: 274 -> **364 passed** on the lab PC.
+
+## 22. Update (2026-12-03): what changed since 2026-11-27, and open conflicts
+
+**Read this section first.** Sections 1-21 describe the state on 2026-11-27. The repo has moved on; the facts below were checked against `git log`, `git diff`, and the files under `orders/` and `data_us/` on 2026-12-03. Tests were **not re-run** in this update.
+
+**Where the project is now**
+
+- Local folder this session reads: `D:\copy of github\github\fly-trader\fly-trader` (not `D:\github\fly-trader\fly-trader` as in section 6, which is the earlier PC location).
+- Git: branch `main`, HEAD `914ad1a` (2026-12-02), in sync with `origin/main` (`https://github.com/tanker-bit/fly-trader.git`). The branch `lab-work` named in sections 4 and 17 is not listed in this clone. Working tree: only `PROJECT_HANDOVER_CURRENT.home.md` is untracked; no tracked file is modified.
+- `git` refuses to read the repo under the current Windows account ("dubious ownership"). Commands here were run with `-c safe.directory=...` per call; the global config was not changed.
+
+**Commits since 2026-11-27 (all now on `origin/main`)**
+
+| Date | Commit | What |
+|---|---|---|
+| 2026-12-01 | `24f0946` | Bot waits for the site's answer after submit, ignores the cookie banner, retries a site glitch once |
+| 2026-12-02 | `1e87c60` | Vendors `third_party/investopedia_simulator_api` (MIT, Dan Chrostowski), copy without secrets |
+| 2026-12-02 | `f3e94b8` | Daily account snapshots (`orders/accounts/*.json`); `autopilot --intraday` plans on live prices |
+| 2026-12-02 | `9803312` | US research pipeline pushed: prices, SEC fundamentals, liquidity filter, baselines, US panel (`experiments/*_us.py`, `experiments/fetch_us_*.py`, `env/panel_us.py`, `accounts/liquidity.py`) |
+| 2026-12-02 | `914ad1a` | Investopedia bridge: availability check (`broker/availability.py`), game quotes (`broker/game_quotes.py`), session guard (`broker/session_guard.py`), probe (`broker/probe_investopedia.py`), library notes (`docs/investopedia_library_notes.md`) |
+
+Status changes against section 4:
+
+- "Big US universe pipeline U1-U4" and "Baselines on the US panel (U6)": now **in git** (committed 2026-12-02), not only on the user's PC.
+- "Availability for all ~4,630 stocks: not run": still not run. `data_us/game_availability.csv` has 50 rows (checked 2026-11-26), so only a sample exists.
+- "Backup: lab work pushed as branch `lab-work`": superseded. Everything is on `main` as of `914ad1a`.
+- Tests: 364 passed on the lab PC (2026-11-27). Not re-run on 2026-12-03.
+
+**Live trading: section 21 says no real order was ever submitted. That is no longer true.**
+
+- `orders/autopilot.log` on 2026-11-30 starts at 15:36 with `autopilot start (trading, INTRADAY prices)` (not preview). At 15:38-15:44 it logs 25 rows `submitted` (for example UBER, LULU, ...). The final line is `orders: {'submitted': 25, 'skipped': 0, 'previewed': 0, 'error': 1, ...}`.
+- `orders/2026-11-30/trade_log.csv` and `orders/2026-11-30-traded/trade_log.csv` both contain 25 `submitted` rows (last written 15:44 on 2026-11-30). The 13:09 preview run's rows were overwritten in the first file, but the earlier preview remains in `autopilot.log`.
+- Later runs on 2026-12-01 (00:51 and 09:16) say `skipped: orders for 2026-11-30 were already submitted`.
+- The `detail` column of the submitted rows contains cookie-banner text ("By clicking 'Accept All Cookies'..."), not a confirmation from the game. So the bot may have recorded a submit that the site did not accept, or may have submitted orders the log does not describe well.
+- **Resolved (2026-12-03):** the user confirmed that the autopilot script has been trading for real, with no manual orders. The first real submit was done on **2026-11-30**, so sections 1, 4, 18 and 21 are out of date on this point.
+- **What the script did each day** (from `orders/autopilot.log` and `orders/<date>/plan.txt`):
+
+| Run (PC time) | Mode | Result |
+|---|---|---|
+| 2026-11-30 13:08 | preview | 25 previewed, 1 skipped (ETN: "no exact match") |
+| 2026-11-30 15:36 | **trading** | **25 submitted, 1 error**; the account was 100,000 cash with 0 holdings beforehand |
+| 2026-12-01 00:49 and 09:15 | preview | skipped: "orders for 2026-11-30 were already submitted" |
+| 2026-12-02 08:14 | trading | **no orders**: plan for 2026-12-01 says "rebalance today: none (only stops and the ETF floor were checked)" |
+| 2026-12-03 11:48 | trading | **no orders**: same for 2026-12-02 |
+
+- **Account read by the bot** (website, before each run): 2026-12-01 value 99,703.93; 2026-12-02 value 100,383.77; 2026-12-03 value 99,932.75. On each of those days it showed cash 4,514.63, 25 holdings and 0 open orders, so the 2026-11-30 orders filled and the hold policy has held since. The ETF core is about 35% of value.
+- **Small open points:** (a) ETN was "no exact match" in the 13:08 preview. In the 15:36 run it got a quote (bid 331.60 / ask 331.84) and was submitted, so the game's symbol search was flaky at 13:08. (b) The `detail` column of the `submitted` rows holds cookie-banner text, not the site's confirmation, so `trade_log.csv` does not prove a fill by itself; the account read (25 holdings) does. (c) The 1 error was **DVA, 18 shares**: the site returned `Failed to execute trade: TypeError: Cannot destructure property 'data' ... as it is null`, so DVA was never bought. DVA is not in `orders/policy_state.json` or `orders/web_account.json`, so the policy does not count on it. It has not been retried, because only stops and the ETF floor are checked between rebalances. Suggested fix: the bot's `detail` parser should skip the cookie-banner text and record the site's own message. (d) `orders/2026-11-30-traded/` is a copy of the 11-30 trading run, kept alongside `orders/2026-11-30/` (whose plan files were rewritten on 2026-12-01).
+- **Data warnings in the plans:** SNDK has had no price since 2026-12-01, and AES none on 2026-12-02; both were scored on the last known price. About 490 scored stocks have never been checked against the game (`broker.availability` or `--offered-only`).
+
+**Other facts for the next AI**
+
+- The autopilot is live: it runs in trading mode and holds 25 positions. `orders\STOP` is the off switch (section 17, item 8).
+- `orders/2026-11-30/trade_log.csv` was overwritten at 15:44, so the 13:09 preview rows are no longer in that file.
+- The repo contains `orders/`, `data_live/`, and `data_us/` data files. Check `.gitignore` before any `git add`, as section 19 says.
+- `handover/` (dated 2026-11-09, including `PROJECT_HANDOVER.md`, `NEXT_STEPS.md`, `FILE_INVENTORY.md`, `D_DRIVE_GITHUB_INVENTORY.md`) is **out of date** and superseded by this file. Do not use it for current facts.
+- `PROJECT_HANDOVER_CURRENT.home.md` (2026-11-27, untracked, 113 KB) was not compared with this file; treat it as unverified.
+- `LAB_SESSION_HANDOVER.md` is the 2026-11-27 lab record; its timestamp (2026-12-02) is a file-save date, not new content.
+
+**Open items for the user**
+
+1. Optional check: compare the website Portfolio with the 25 `submitted` rows in `orders/2026-11-30/trade_log.csv` (especially ETN and the 1 error).
+2. Decide whether `orders/2026-11-30` is kept as the record or re-run as a clean reconciliation.
+3. Decide whether to keep `PROJECT_HANDOVER_CURRENT.home.md` or delete it.
+4. Re-run tests (`python -m pytest -q tests` from the project root) and report the count.
 
 # Appendix A - Detailed working notes, Stages 1-8 (audit evidence; kept unchanged except heading levels in Stage 1)
 

@@ -36,7 +36,8 @@ league_data_fundamentals/
 handover/
 /*.csv
 
-# Scratch files from audits
+# Scratch files from audits (old ones live in _scratch/, local only)
+_scratch/
 /*_out.txt
 /env_names.txt
 /local_audit.txt

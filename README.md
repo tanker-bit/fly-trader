@@ -1,120 +1,169 @@
 # fly-trader (STONKFLY)
 
-**Can a simulated fruit-fly brain pick stocks?** This research project wires the real *Drosophila* mushroom-body connectome (hemibrain: Kenyon cells to output neurons, with dopamine-gated learning) into a stock-ranking pipeline, then tests it with unusually strict statistics.
+**A real fruit-fly brain circuit, wired up to pick stocks, and tested honestly.**
 
-> **Status: research only. No tradable edge has been demonstrated.** The honest result so far is that the fly performs about the same as a random sparse code and a ridge regression (roughly +0.01 rank IC), and nothing survives multiple-testing correction. This is not financial advice and nothing here trades real money.
+fly-trader takes the wiring diagram of the *Drosophila* mushroom body (the fly's reward-learning centre), simulates it as a spiking neural network, and asks it to rank S&P 500 stocks. A league of flies is trained, culled and bred. The survivors run a long-only play-money account on the Investopedia stock simulator, where they read the account, choose trades and place orders without anyone in the loop.
 
-## The idea
+> **Status (December 2026):** research project, live on play money since 2026-11-30.
+> **Honest result:** no tradable edge has been found. The fly performs about the same as ridge regression and a one-day-reversal rule (rank IC around +0.01), and nothing survives multiple-testing correction.
+> This is not financial advice, and nothing here touches real money.
 
-The fly mushroom body is a reward-learning circuit:
+---
 
-- **Kenyon cells (KCs):** a sparse code of the sensory input
-- **Dopaminergic neurons (DANs):** signal reward and punishment
-- **Mushroom body output neurons (MBONs):** drive behaviour (here: sell / hold / buy)
+## About
 
-The connectome fixes the wiring. Only the KC -> MBON synapses learn, via a three-factor rule:
+Most "AI trading" projects report the backtest that worked. This one does the opposite: it uses a biologically real circuit, gives it every fair chance, and then measures it against controls strict enough to catch luck.
+
+- **Biology:** about 1,900 Kenyon cells, 70 output neurons and 300 dopamine neurons from the hemibrain connectome (neuPrint v1.2.1), simulated as leaky integrate-and-fire neurons. Only the Kenyon-cell-to-output synapses learn, through a dopamine-gated three-factor rule.
+- **Selection:** a league of 20 flies per round. The best 10 are kept, children are bred from the winners, and the weights are saved. Every round is walk-forward, with a 21-day gap and a held-out validation window.
+- **Statistics:** sign-flip tests, Holm / Benjamini-Hochberg / max-T corrections, a "luck bar" for the best result expected from noise, and controls (ridge, momentum, reversal, random, untrained fly) on the same data.
+- **Live:** an autopilot runs the league's committee of flies on the Investopedia Trading Game ($100,000 play money), placing orders through the website in a visible browser window, with a 3D dashboard showing what it does.
+
+Negative results are kept on purpose; see [Results](#results).
+
+---
+
+## How it works
 
 ```
-dW = lr * dopamine * eligibility(pre, post)
+ market features ──► Kenyon cells (sparse code) ──► output neurons ──► score = buy rate − sell rate
+                                    ▲                                        │
+                                    └──── dopamine = reward prediction error ◄┘ (forward return)
 ```
 
-Market features are encoded as input currents into the KCs. MBON firing rates are decoded into a score
-(buy-group rate minus sell-group rate), and stocks are ranked by that score. Dopamine is the reward
-prediction error of the stock's forward return.
+```
+dW = lr × dopamine × eligibility(pre, post)        # KC → MBON synapses only
+```
 
-## What is in it
+Each trading day the autopilot (`broker/autopilot.py`):
 
-- **Real connectome.** About 1,900 Kenyon cells, 70 output neurons (MBONs) and 300 dopamine neurons from neuPrint (hemibrain v1.2.1), simulated as a leaky integrate-and-fire network. Only the KC-to-MBON synapses learn.
-- **Fly learning.** A three-factor rule (pre-synaptic activity x post-synaptic activity x dopamine), with dopamine as reward prediction error and counterfactual (full-information) updates.
-- **A league of flies.** 20 flies per round; the top 10 are kept, the rest culled, children bred from winners and weights saved between rounds. Each round trains on the past, leaves a 21-day gap, and validates on the next window. An untouched final holdout (last 500 dates) is only opened once, with `--final`.
-- **Point-in-time data.** S&P 500 membership including removed constituents (Wikipedia), SEC EDGAR XBRL fundamentals aligned by *filing date* with a one-day lag, and 11 fundamental features. Known gap: delisted names without prices are still missing (survivorship bias).
-- **Honest evaluation kit (`evalkit/`).** Sign-flip tests on monthly IC series (valid for correlated stocks), Holm, Benjamini-Hochberg and studentized max-T corrections, power from real IC dispersion, sector-neutralization, and decile long-short with trading costs. 33 signals compared against the fly, including random-feature controls.
-- **Every round has controls** on the same window: ridge, 12-1 momentum, reversal, random, untrained fly, plus a "luck bar" (the best IC expected from pure noise given how many agents were tried).
+1. reads the account on the website: cash, holdings and open orders, which must add up to the account value;
+2. refreshes prices (Yahoo) and S&P 500 membership (Wikipedia);
+3. scores about 500 stocks with the league's kept flies (`league_v8`);
+4. plans one day of the hold policy: an ETF core of at least 30%, a stock book of about 20 names, and a small short-term sleeve;
+5. places the orders on the website, sells first, each checked against its preview, the live price (5% limit) and buying power;
+6. saves the policy's memory and a snapshot of the account in `orders/`.
 
-## Results so far
+`orders/STOP` halts it between orders.
+
+---
+
+## Results
 
 | Check | Outcome |
 |---|---|
-| League, 15 rounds | Best validation IC near +0.01 to +0.02 after round 0; below the luck bar |
-| 33-signal evaluation suite | No signal significant after correction |
-| Fly vs random KC code vs ridge | Indistinguishable |
-| Final holdout | Not opened |
+| League, 15+ rounds | Best validation IC +0.01 to +0.02, below the luck bar |
+| 33-signal evaluation suite | Nothing significant after correction |
+| Fly vs random Kenyon-cell code vs ridge | Indistinguishable |
+| 9 extra SEC fundamentals | Failed a pre-registered screen |
+| US-wide baselines (about 4,700 stocks) | Nothing beats chance |
+| Account policies vs equal weight | Indistinguishable from each other; all trail equal weight |
+| Final holdout (last 500 dates) | **Never opened** |
+| Live play-money account | Started 2026-11-30 with 25 positions; too early to judge |
 
-Negative results are kept on purpose. See `reports/` for the generated evaluation reports.
+Reports: [`reports/`](reports/) (evaluation suites) and [`reports/tables/`](reports/tables/) (diagnostic CSVs).
 
-## Project layout
+**Known bias:** the stock universe misses names that were dropped from the index and then delisted, so stock-picking results are probably flattered. Treat positive stock results as upper bounds.
+
+---
+
+## Repository layout
 
 ```
-connectome/   neuPrint download and weight matrix
-sim/          leaky integrate-and-fire simulator
-learning/     fly agent, dopamine rule, ridge baseline
-tournament/   league: train, validate, cull, breed, save weights
-env/          prices, S&P 500 membership, SEC fundamentals, features
-evalkit/      statistics and portfolio tests
-experiments/  runnable scripts
-reports/      generated evaluation reports
-tests/        unit tests
+fly-trader/
+├── connectome/      neuPrint download, mushroom-body weight matrix
+├── sim/             leaky integrate-and-fire simulator
+├── learning/        fly agent, dopamine rule, ridge baseline
+├── evolution/       early genome / evolution experiments (Stage 0)
+├── tournament/      the league: train, validate, cull, breed; live scoring
+├── env/             prices, index membership, SEC fundamentals, features, panels
+├── evalkit/         statistics: sign-flip tests, corrections, costs
+├── baselines/       buy-and-hold baseline
+├── accounts/        long-only account, hold policy, ETF core, liquidity costs, order planner
+├── broker/          Investopedia: autopilot, website order bot, account reader, availability, quotes
+├── dashboard/       dashboard controller and canvases (league state → scene)
+├── dashboard3d/     3D renderer for the live dashboard
+├── experiments/     runnable scripts (league, evaluation, data builds, dashboard)
+├── tests/           pytest suite
+├── third_party/     modified copy of investopedia_simulator_api (MIT)
+├── league_v7/ league_v8/   saved league configs
+├── reports/         evaluation reports; tables/ holds result CSVs
+├── docs/            game rules, library notes, handover/ (project history), images/
+├── previews/        renderer preview images
+├── archive/         one-off patch scripts and old backups, kept for history
+└── run_autopilot.cmd   daily launcher for a Windows scheduled task
 ```
 
-## Quickstart (Windows Command Prompt)
+Local only (gitignored): `.env`, `data*/`, `league_data*/`, `orders/`, `data_live/`, `results/`, `_scratch/`, and the browser profile and login files.
+
+---
+
+## Quick start (Windows, cmd)
+
+**Research pipeline**
 
 ```
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-echo NEUPRINT_TOKEN=your_token_here> .env
 python -m connectome.fetch_mb
 python -m experiments.build_dataset_fund --user-agent "Your Name you@example.com"
 python -m experiments.run_league --workers 4
 python -m experiments.eval_suite --panel data_fundamentals/panel.parquet
+python -m pytest -q tests
 ```
 
-- Get a free token at neuprint.janelia.org. `.env` is gitignored: never commit it.
-- SEC EDGAR requires a real User-Agent with your name and contact email and at most 8 requests per second.
-- A league round takes about 10 minutes with 4 workers on a 12-thread machine.
+- `connectome.fetch_mb` needs a free neuPrint token in `.env` as `NEUPRINT_TOKEN=...` (neuprint.janelia.org). Never commit `.env`.
+- SEC EDGAR requires a real User-Agent with your name and email, and at most 8 requests per second.
+- Never pass `--final` unless you mean to spend the one-time holdout.
 
-## Simulated accounts and known limits
+**Live play-money trading**
 
-**Simulated accounts.** Every fly can trade a pretend $1,000,000 account (`accounts/`): long-only, whole shares, 10 bps cost per trade, no shorting, no options, only stocks from the league universe plus approved plain ETFs (leveraged, inverse and volatility funds are refused by the engine). A fly can only sell what it owns. The default policy (`accounts/hold_policy.py`, preset `MIX`) keeps at least 30% of the account in broad-market or multi-sector ETFs at all times (target 35%, checked every day), holds a stock book of about 20 names for the medium to long term, and uses a small short-term sleeve (about 5%). The sleeve has no profit target and no exit date: it sells a name when the fly's own ranking turns against it. Mechanical exits are limited to downside stops and a concentration cap. `python -m experiments.audit_trades` re-checks the fills independently (no short sales, no negative cash, core never under 30%).
+```
+pip install playwright
+python -m broker.trade_ui --login
+python -m broker.autopilot --preview-only
+python -m broker.autopilot
+python experiments/visual_dashboard.py --trade-feed
+```
 
-**What the numbers say.** Over 15 rounds the account policies are statistically indistinguishable from each other and all trail an equal-weight benchmark of the same stocks; the calmer policy mainly cuts trading (about 120 fills per round instead of about 320) and drawdowns, not returns. This is a simulation, not a trading record.
+1. `broker.trade_ui --login` logs in to Investopedia once, in the bot's own Edge profile.
+2. `broker.autopilot --preview-only` runs a full day but stops at each order's preview.
+3. `broker.autopilot` trades for real. Useful options: `--intraday` (plan on live prices before the close), `--offered-only`, `--max-drift 0.05`, `--offscreen`.
+4. `visual_dashboard.py --trade-feed` watches the fly trade on the 3D dashboard. `--selftest` checks it without a GPU.
 
-**Survivorship bias (known, not fixed).** The price universe is S&P 500 names that still have price history. Stocks that were removed from the index and then delisted (bankruptcies, takeovers, collapses) are missing, so the fly never gets the chance to buy the ones that went to zero. This most likely flatters every stock-picking result in this repo:
-- absolute returns of the stock book are probably too high;
-- strategies that buy beaten-down names (the flies' weak reversal signal is the clearest case) are the most exposed, because the worst losers are exactly the missing ones;
-- comparisons between policies on the same universe, and against the equal-weight benchmark of the same universe, are affected less but not immune;
-- ETF results (SPY, VTI and the other core funds) do not have this problem, so stock results look better than ETF results by some unknown margin.
-Treat positive stock results as upper bounds. The fix is a survivorship-free universe with prices for removed names (see the roadmap).
+Everything is logged to `orders/autopilot.log`. Investopedia's terms of service restrict automated access; read them before running this.
+
+---
 
 ## Roadmap
 
-- [x] Repo scaffold, trading env, buy-and-hold baseline
-- [x] Extract the mushroom body subgraph from hemibrain (neuPrint)
-- [x] Wire connectome -> LIF sim -> stock scoring
-- [x] Dopamine-gated learning on KC -> MBON synapses
-- [x] Walk-forward validation against ridge, momentum, reversal, random and untrained controls
-- [x] League of flies: cull, breed, saved weights, untouched final holdout
-- [x] Point-in-time SEC fundamentals and S&P 500 membership
-- [x] Strict evaluation kit (sign-flip tests, multiple-testing corrections, costs)
+- [x] Connectome → LIF simulator → stock score, with dopamine-gated learning
+- [x] Walk-forward league with controls, culling, breeding and an untouched holdout
+- [x] Point-in-time S&P 500 membership and SEC fundamentals; US-wide universe
+- [x] Strict evaluation kit
+- [x] Long-only account with hold policy, ETF core and liquidity costs
+- [x] 3D live dashboard
+- [x] Autopilot on the Investopedia game (live since 2026-11-30)
+- [ ] First rebalance and first sells on the live account
+- [ ] Record the site's own order confirmations in the trade log
+- [ ] Scheduled daily runs, then a Raspberry Pi 4 runner
 - [ ] Survivorship-free universe (prices for removed S&P names)
-- [ ] Live 3D / 2D dashboard replaying saved out-of-sample scores (in progress; never places trades)
-- [ ] Paper trading (Alpaca / IBKR) with hard risk limits and a kill switch, only if an edge survives
-- [ ] Live trading, only if paper results justify it
+
+---
 
 ## Data sources
 
-- Hemibrain via neuPrint: https://neuprint.janelia.org
-- FlyWire (~139k neurons, considered, not used): https://flywire.ai
-- Yahoo Finance (prices), SEC EDGAR (fundamentals), Wikipedia (index membership). Please respect each source's terms and rate limits.
+- Hemibrain connectome via [neuPrint](https://neuprint.janelia.org)
+- Yahoo Finance (prices), SEC EDGAR (fundamentals), Wikipedia (index membership)
+- [Investopedia Stock Simulator](https://www.investopedia.com/simulator/) (play-money game)
 
-## Disclaimer
-
-For research and education only. Not investment advice. Backtests are not predictions. Past performance, simulated or not, does not guarantee future results.
+Please respect each source's terms and rate limits.
 
 ## Third-party code
 
-`third_party/investopedia_simulator_api/` is a **modified copy** of
-[dchrostowski/investopedia_simulator_api](https://github.com/dchrostowski/investopedia_simulator_api)
-by Dan Chrostowski, used under the MIT License (see the `LICENSE` file in that folder).
-It has been changed for this project. Its saved logins, tokens, keys and browser profile
-were removed before publishing.
+`third_party/investopedia_simulator_api/` is a **modified copy** of [dchrostowski/investopedia_simulator_api](https://github.com/dchrostowski/investopedia_simulator_api) by Dan Chrostowski, used under the MIT License (see the `LICENSE` file in that folder). Its saved logins, tokens, keys and browser profile were removed before publishing.
+
+## Disclaimer
+
+For research and education only. Not investment advice. Backtests are not predictions, and play-money results are not real trading results.
