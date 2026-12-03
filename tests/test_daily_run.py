@@ -156,3 +156,25 @@ def test_dry_run_two_days_with_accept(tmp_path):
     assert all(o.reason.split(":")[0] in ("stop-loss", "trailing stop", "short-term sleeve stop", "trim", "ETF core")
                for o in r2["plan"].orders)                        # no rebalance due the next day: only stops / trims / floor
     assert not any(n.startswith("WARNING") for n in r2["notes"])
+
+
+def test_intraday_keeps_todays_live_bar_and_the_next_refresh_replaces_it(tmp_path):
+    """--intraday: a run at 15:40 plans on today's live price; the refresh after the close writes the real close over it."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    ny = ZoneInfo("America/New_York")
+    live = hist(4, start="2026-11-24", close=10.0)                 # today's 'close' at 15:40 is the live price
+    refresh_one("AAA", tmp_path, fetch=lambda s: live, now=datetime(2026, 11, 27, 15, 40, tzinfo=ny), keep_today=True)
+    got = pd.read_pickle(tmp_path / "AAA.pkl")
+    assert got.index[-1] == pd.Timestamp("2026-11-27")
+    final = hist(4, start="2026-11-24", close=12.0)
+    refresh_one("AAA", tmp_path, fetch=lambda s: final, now=datetime(2026, 11, 27, 16, 30, tzinfo=ny))
+    got = pd.read_pickle(tmp_path / "AAA.pkl")
+    assert got.index[-1] == pd.Timestamp("2026-11-27") and got["Close"].iloc[-1] == 12.0
+
+
+def test_intraday_flag_reaches_the_daily_run():
+    from broker import autopilot as ap
+    a = ap.parser().parse_args(["--intraday"])
+    assert a.intraday and parser().parse_args(["--refresh-prices", "--intraday"]).intraday
+    assert not ap.parser().parse_args([]).intraday                 # off unless asked for

@@ -123,7 +123,7 @@ def run_day(a, today=None, log=print) -> dict:
         members = set(_members_on(base, base.adj.index[-1]))
         current = pd.read_csv(Path(udir or Path(a.data) / "universe") / "constituents.csv")["symbol"]
         members |= set(current)                     # a newly added member has no price file yet: fetch it too
-        refresh_prices(members | set(core) | set(acc.holdings.shares), a.live_prices, log=log)
+        refresh_prices(members | set(core) | set(acc.holdings.shares), a.live_prices, log=log, keep_today=a.intraday)
     inp = load_market(a.data, a.live_prices, universe_dir=udir)
 
     # 3) features and scores
@@ -197,6 +197,8 @@ def parser():
     ap.add_argument("--data", default="data_fundamentals", help="research caches: prices, prices_etf, universe, sec")
     ap.add_argument("--live-prices", default="data_live/prices", help="folder for refreshed prices (never the research caches)")
     ap.add_argument("--refresh-prices", action="store_true", help="download fresh Yahoo prices first (a few minutes)")
+    ap.add_argument("--intraday", action="store_true",
+                    help="with --refresh-prices: keep today's bar before 16:15 New York time (plan on live prices, e.g. just before the close)")
     ap.add_argument("--live-universe", default="data_live/universe", help="fresh S&P 500 membership (used when present)")
     ap.add_argument("--refresh-membership", action="store_true", help="fetch the S&P 500 list from Wikipedia first")
     ap.add_argument("--portfolio", default="fresh", help="fresh | live | path to a snapshot .json")

@@ -155,3 +155,46 @@ def test_a_stop_file_stops_everything(monkeypatch, tmp_path):
     a, out, calls = setup(monkeypatch, tmp_path)
     (out / "STOP").write_text("")
     assert ap.run(a, lambda m: None, browser=FakeBrowser()).startswith("skipped:") and calls["run_day"] == 0
+
+
+# Phase 1.1: one account snapshot per day in orders\accounts\<date>.json
+
+def test_every_read_is_kept_as_a_dated_snapshot(monkeypatch, tmp_path):
+    import datetime as dt, json
+    a, out, calls = setup(monkeypatch, tmp_path)
+    ap.run(a, lambda m: None, browser=FakeBrowser(), today=dt.date(2026, 11, 30))
+    rec = json.loads((out / "accounts" / "2026-11-30.json").read_text(encoding="utf-8"))
+    assert rec["date"] == "2026-11-30" and rec["account_value"] == 100_000.0 and rec["cash"] == 100_000.0
+    assert rec["positions"] == [] and rec["open_orders"] == [] and "read_at" in rec
+    assert (out / "web_account.json").exists()                                   # the plan's input is unchanged
+
+
+def test_a_skipped_day_still_keeps_its_snapshot(monkeypatch, tmp_path):
+    import datetime as dt, json
+    a, out, calls = setup(monkeypatch, tmp_path, open_orders=[dict(symbol="JBL", transaction="Buy", quantity="13")])
+    r = ap.run(a, lambda m: None, browser=FakeBrowser(), today=dt.date(2026, 12, 1))
+    assert r.startswith("skipped: open orders")
+    rec = json.loads((out / "accounts" / "2026-12-01.json").read_text(encoding="utf-8"))
+    assert rec["open_orders"][0]["symbol"] == "JBL"
+
+
+def test_snapshots_of_different_days_are_all_kept(monkeypatch, tmp_path):
+    import datetime as dt
+    a, out, calls = setup(monkeypatch, tmp_path, orders=0)
+    a.preview_only = True
+    for day in (dt.date(2026, 11, 30), dt.date(2026, 12, 1)):
+        ap.run(a, lambda m: None, browser=FakeBrowser(), today=day)
+    assert sorted(p.name for p in (out / "accounts").glob("*.json")) == ["2026-11-30.json", "2026-12-01.json"]
+
+
+def test_a_failed_snapshot_write_does_not_stop_the_day(monkeypatch, tmp_path):
+    import datetime as dt
+    a, out, calls = setup(monkeypatch, tmp_path)
+
+    def broken(*args, **kw):
+        raise PermissionError("Access is denied")
+
+    monkeypatch.setattr(ap, "daily_snapshot", broken)
+    lines = []
+    assert ap.run(a, lines.append, browser=FakeBrowser(), today=dt.date(2026, 11, 30)) == "traded"
+    assert any("snapshot NOT saved" in m for m in lines)

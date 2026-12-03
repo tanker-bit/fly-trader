@@ -25,11 +25,13 @@ def now_new_york():
     return datetime.now(ZoneInfo("America/New_York"))
 
 
-def drop_unfinished_bar(h: pd.DataFrame, now) -> pd.DataFrame:
+def drop_unfinished_bar(h: pd.DataFrame, now, keep_today: bool = False) -> pd.DataFrame:
     """Yahoo returns today's bar while the market is still open (a partial volume and a moving 'close'). Drop it until CLOSED_AFTER.
-    Seen on 2026-11-27 at 12:47 New York time: AAPL's bar for that day had a quarter of a normal day's volume."""
+    Seen on 2026-11-27 at 12:47 New York time: AAPL's bar for that day had a quarter of a normal day's volume.
+    keep_today=True (the autopilot's --intraday) keeps it on purpose: its 'close' is then the live price. Each refresh rewrites the
+    whole file from Yahoo, so the next refresh after the close replaces that bar with the real close."""
     today = pd.Timestamp(now.date())
-    if (now.hour, now.minute) < CLOSED_AFTER and len(h) and h.index[-1] >= today:
+    if not keep_today and (now.hour, now.minute) < CLOSED_AFTER and len(h) and h.index[-1] >= today:
         return h[h.index < today]
     return h
 
@@ -45,7 +47,7 @@ def yahoo_history(symbol: str) -> pd.DataFrame | None:
     return h[KEEP]
 
 
-def refresh_one(symbol: str, live_dir, fetch=yahoo_history, tries: int = 3, sleep=None, now=None) -> str:
+def refresh_one(symbol: str, live_dir, fetch=yahoo_history, tries: int = 3, sleep=None, now=None, keep_today: bool = False) -> str:
     """-> 'ok' | 'empty' | 'error'. The old live file stays when the download fails. A bar for today is kept only after the close."""
     import time
     sleep = sleep or time.sleep
@@ -59,7 +61,7 @@ def refresh_one(symbol: str, live_dir, fetch=yahoo_history, tries: int = 3, slee
                 return "empty"
             h = h[~h.index.duplicated(keep="last")].sort_index()
             h = h[h["Close"].notna() & (h["Close"] > 0)]               # Yahoo sometimes adds today's bar with no close yet
-            h = drop_unfinished_bar(h, now)
+            h = drop_unfinished_bar(h, now, keep_today)
             if h.empty:
                 return "empty"
             tmp = live_dir / f"{symbol}.pkl.tmp"
@@ -71,14 +73,15 @@ def refresh_one(symbol: str, live_dir, fetch=yahoo_history, tries: int = 3, slee
     return "error"
 
 
-def refresh_prices(symbols, live_dir, fetch=yahoo_history, workers: int = 4, log=print, now=None) -> dict:
+def refresh_prices(symbols, live_dir, fetch=yahoo_history, workers: int = 4, log=print, now=None, keep_today: bool = False) -> dict:
     symbols = sorted(set(symbols))
     now = now or now_new_york()
     out = {}
     with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
-        for s, r in zip(symbols, ex.map(lambda s: refresh_one(s, live_dir, fetch, now=now), symbols)):
+        for s, r in zip(symbols, ex.map(lambda s: refresh_one(s, live_dir, fetch, now=now, keep_today=keep_today), symbols)):
             out[s] = r
-    log(f"price refresh: {dict(Counter(out.values()))} for {len(symbols)} symbols into {live_dir}")
+    log(f"price refresh: {dict(Counter(out.values()))} for {len(symbols)} symbols into {live_dir}"
+        + (f" (INTRADAY: today's bar kept at {now:%H:%M} New York time = live prices)" if keep_today else ""))
     return out
 
 

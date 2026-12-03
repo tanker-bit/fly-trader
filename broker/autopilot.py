@@ -14,6 +14,9 @@ One run, in order:
   6. place the orders on the website (broker.trade_ui): sells first, each checked against its preview, the live price (5% limit)
      and the buying power; a file orders\STOP halts it between orders;
   7. accept the day's policy memory when nothing went wrong.
+--intraday plans on today's live prices instead (e.g. a run at 15:40 so the orders fill before the close); a later run on the same
+day then sees the same price date and does not trade again.
+Every account read is also kept as orders\accounts\<date>.json (New York date; one file per day, the last read wins).
 Everything is appended to orders\autopilot.log. Run it once per trading day after the close (see run_autopilot.cmd and the handover
 for a Windows scheduled task). Reminder: no tradable edge has been shown; this is a play-money research run.
 """
@@ -58,6 +61,29 @@ def snapshot(acct: sa.SiteAccount, path: Path) -> Path:
     return path
 
 
+def read_day(today=None) -> dt.date:
+    """The calendar day of an account read, in New York time (the market's day, also when the PC is elsewhere)."""
+    if today is not None:
+        return today
+    from broker.live_prices import now_new_york
+    return now_new_york().date()
+
+
+def daily_snapshot(acct: sa.SiteAccount, out: Path, day: dt.date) -> Path:
+    """Phase 1.1: keep every account read as orders\\accounts\\<date>.json, so the equity curve can be rebuilt later.
+    Written right after the read, also on days that are skipped (open orders) or preview-only. A second read on the same day
+    replaces that day's file (the last read of the day wins). Never fails the run: a write problem is only logged."""
+    path = out / "accounts" / f"{day.isoformat()}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rec = dict(date=day.isoformat(), read_at=dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+               account_value=acct.account_value, cash=acct.cash, buying_power=acct.buying_power,
+               positions=acct.positions, open_orders=acct.open_orders, failed=acct.failed)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(rec, indent=1, default=str), encoding="utf-8")
+    tmp.replace(path)
+    return path
+
+
 def run(a, log, browser=tu.browser, today=None, feed=None) -> str:
     """-> 'traded' | 'previewed' | 'no orders' | 'skipped: <why>'."""
     out = Path(a.out)
@@ -80,6 +106,10 @@ def run(a, log, browser=tu.browser, today=None, feed=None) -> str:
          positions=[[p["symbol"], p["quantity"], p.get("current_price"), p.get("total_value"),
                      (p["current_price"] / p["purchase_price"] - 1.0) if p.get("current_price") and p.get("purchase_price") else 0.0]
                     for p in acct.positions])
+    try:
+        log(f"account snapshot: {daily_snapshot(acct, out, read_day(today))}")
+    except OSError as e:
+        log(f"account snapshot NOT saved ({type(e).__name__}: {e}); the run goes on")
     if acct.failed:
         log(f"the website lists {len(acct.failed)} failed trade(s): " + "; ".join(
             f"{f.get('transaction', '?')} {f.get('quantity', '?')} {f.get('symbol', '?')} ({f.get('status', '')})" for f in acct.failed[:10]))
@@ -94,6 +124,8 @@ def run(a, log, browser=tu.browser, today=None, feed=None) -> str:
             "--data", a.data, "--live-prices", a.live_prices]
     if not a.no_refresh:
         args.append("--refresh-prices")
+        if a.intraday:
+            args.append("--intraday")
         from broker import live_universe as lu
         if lu.is_stale(a.live_universe):              # the index changes rarely: once a week is plenty
             args.append("--refresh-membership")
@@ -143,6 +175,8 @@ def parser():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--preview-only", action="store_true", help="stop at each order's preview; submit nothing")
     ap.add_argument("--no-refresh", action="store_true", help="use the price files as they are")
+    ap.add_argument("--intraday", action="store_true",
+                    help="plan on today's live prices even before 16:15 New York time (e.g. a run at 15:40, before the close)")
     ap.add_argument("--allow-stale", action="store_true", help="trade even if the newest prices are more than 4 days old")
     ap.add_argument("--offered-only", action="store_true")
     ap.add_argument("--max-drift", type=float, default=0.05)
@@ -162,7 +196,7 @@ def parser():
 def main(argv=None):
     a = parser().parse_args(argv)
     log = Log(Path(a.out) / "autopilot.log")
-    log(f"autopilot start ({'PREVIEW ONLY' if a.preview_only else 'trading'})")
+    log(f"autopilot start ({'PREVIEW ONLY' if a.preview_only else 'trading'}{', INTRADAY prices' if a.intraday else ''})")
     try:
         result = run(a, log)
     except Exception as e:
