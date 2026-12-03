@@ -63,3 +63,13 @@ def test_a_trailing_bar_without_a_close_does_not_wipe_out_the_last_day(tmp_path)
     h.to_pickle(tmp_path / "X.pkl")
     tr, summ = liquidity(tmp_path, ["X"])
     assert tr["X"].iloc[-1] and summ.iloc[0]["last_price"] == 10.0
+
+
+def test_a_day_that_only_some_stocks_have_keeps_the_others_status_for_a_few_days_then_drops_them(tmp_path):
+    a = hist(n=100, price=10, vol=200_000)
+    b = hist(n=105, price=10, vol=200_000)                                 # B has five more days than A (A stopped updating)
+    a.to_pickle(tmp_path / "A.pkl")
+    b.to_pickle(tmp_path / "B.pkl")
+    tr, _ = liquidity(tmp_path, ["A", "B"])
+    assert tr["B"].iloc[-1] and tr["A"].iloc[100] and tr["A"].iloc[102]    # days 101-103 after A's last bar: carried
+    assert not tr["A"].iloc[103] and not tr["A"].iloc[104]                 # then gone

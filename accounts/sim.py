@@ -16,12 +16,13 @@ from accounts.policy import rebalance
 
 def run_account(prices: pd.DataFrame, scores: pd.DataFrame, universe: Universe | None = None, k: int = 20, every: int = 21,
                 cost_bps: float = 10.0, idle_etf: str | None = None, exec_lag: int = 1, cash: float = START_CASH, sell_rank: int | None = None,
-                hold=None):
-    """hold: an accounts.hold_policy.HoldParams to use the calmer hold-and-cut-losses policy (k, every, ... then come from it)."""
+                hold=None, liquidity=None):
+    """liquidity: accounts.liquidity.Liquidity for spread/impact costs and daily volume limits (None = flat cost_bps, no limit).
+    hold: an accounts.hold_policy.HoldParams to use the calmer hold-and-cut-losses policy (k, every, ... then come from it)."""
     dates = list(prices.index)
     if universe is None:
         universe = Universe(stocks=[c for c in prices.columns])
-    acct = Account(universe, cash=cash, cost_bps=cost_bps)
+    acct = Account(universe, cash=cash, cost_bps=cost_bps, liquidity=liquidity)
     curve = []
     policy = None
     if hold is not None:

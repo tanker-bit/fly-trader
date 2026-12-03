@@ -25,6 +25,9 @@ def parse_label(spec) -> list[int]:
 def horizon_excess(panel: pd.DataFrame, h: int) -> pd.Series:
     if h == 21 and "fwd_excess_21" in panel.columns:
         return panel["fwd_excess_21"]
+    if f"fwd_ret_{h}" in panel.columns:           # big-universe panels store the h-day return, built from the full price table
+        y = panel[f"fwd_ret_{h}"]
+        return y - y.groupby(level="date").transform("mean")
     fr = panel["fwd_ret"].unstack("ticker").sort_index()
     roll = np.expm1(np.log1p(fr).rolling(h, min_periods=h).sum().shift(-(h - 1)))
     s = roll.sub(roll.mean(axis=1), axis=0).stack()

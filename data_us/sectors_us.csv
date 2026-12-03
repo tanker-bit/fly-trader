@@ -1,0 +1,3718 @@
+symbol,sector,source
+A,Health Care,gics
+AA,Materials,sic
+AAL,Industrials,sic
+AAMI,Financials,sic
+AAOI,Information Technology,sic
+AAON,Industrials,sic
+AAP,Consumer Discretionary,sic
+AAPL,Information Technology,gics
+AAT,Real Estate,sic
+AAUC,Materials,sic
+ABAT,Materials,sic
+ABBV,Health Care,gics
+ABCB,Financials,sic
+ABCL,Health Care,sic
+ABEO,Health Care,sic
+ABEV,Consumer Staples,sic
+ABG,Consumer Discretionary,sic
+ABM,Industrials,sic
+ABNB,Consumer Discretionary,gics
+ABR,Real Estate,sic
+ABSI,Health Care,sic
+ABT,Health Care,gics
+ABTC,Financials,sic
+ABTS,Financials,sic
+ABUS,Health Care,sic
+ABVX,Health Care,sic
+ACAD,Health Care,sic
+ACB,Health Care,sic
+ACCO,Communication Services,sic
+ACDC,Energy,sic
+ACEL,Consumer Discretionary,sic
+ACET,Health Care,sic
+ACFN,Industrials,sic
+ACGL,Financials,gics
+ACHC,Health Care,sic
+ACHR,Industrials,sic
+ACI,Consumer Staples,sic
+ACIC,Financials,sic
+ACIW,Information Technology,sic
+ACLS,Industrials,sic
+ACM,Industrials,sic
+ACMR,Industrials,sic
+ACN,Information Technology,gics
+ACNT,Materials,sic
+ACP,unknown,none
+ACR,Real Estate,sic
+ACRE,Real Estate,sic
+ACRS,Health Care,sic
+ACT,Financials,sic
+ACTG,Financials,sic
+AD,Communication Services,sic
+ADAM,Real Estate,sic
+ADBE,Information Technology,gics
+ADC,Real Estate,sic
+ADCT,Health Care,sic
+ADEA,Communication Services,sic
+ADI,Information Technology,gics
+ADM,Consumer Staples,gics
+ADMA,Health Care,sic
+ADNT,Consumer Discretionary,sic
+ADP,Industrials,gics
+ADPT,Health Care,sic
+ADSK,Information Technology,gics
+ADT,Industrials,sic
+ADTN,Information Technology,sic
+ADUS,Health Care,sic
+ADV,Industrials,sic
+ADX,unknown,none
+AEE,Utilities,gics
+AEF,unknown,none
+AEG,Financials,sic
+AEHR,Information Technology,sic
+AEIS,Information Technology,sic
+AEM,Materials,sic
+AEO,Consumer Discretionary,sic
+AEP,Utilities,gics
+AER,Industrials,sic
+AES,Utilities,gics
+AESI,Energy,sic
+AETR,Industrials,sic
+AEVA,Consumer Discretionary,sic
+AFB,unknown,none
+AFG,Financials,sic
+AFL,Financials,gics
+AFRM,Financials,sic
+AFYA,unknown,sic
+AG,Materials,sic
+AGCO,Industrials,sic
+AGD,unknown,none
+AGEN,Health Care,sic
+AGI,Materials,sic
+AGIG,Energy,sic
+AGIO,Health Care,sic
+AGL,Health Care,sic
+AGM,Financials,sic
+AGNC,Real Estate,sic
+AGNT,Real Estate,sic
+AGO,Financials,sic
+AGRO,Consumer Staples,sic
+AGX,Industrials,sic
+AGYS,Information Technology,sic
+AHCO,Health Care,sic
+AHR,Real Estate,sic
+AHRT,Real Estate,sic
+AHT,Real Estate,sic
+AI,Information Technology,sic
+AIFU,Financials,sic
+AIG,Financials,gics
+AIM,Health Care,sic
+AIN,unknown,sic
+AIO,unknown,none
+AIOT,Information Technology,sic
+AIP,Information Technology,sic
+AIR,Industrials,sic
+AIRT,Industrials,sic
+AIT,Industrials,sic
+AIV,Real Estate,sic
+AIZ,Financials,gics
+AJG,Financials,gics
+AKAM,Information Technology,gics
+AKR,Real Estate,sic
+AKTX,Health Care,sic
+ALAB,Information Technology,sic
+ALAR,Information Technology,sic
+ALB,Materials,gics
+ALC,Health Care,sic
+ALCO,Real Estate,sic
+ALDX,Health Care,sic
+ALEC,Health Care,sic
+ALG,Industrials,sic
+ALGM,Information Technology,sic
+ALGN,Health Care,gics
+ALGS,Health Care,sic
+ALGT,Industrials,sic
+ALH,Industrials,sic
+ALHC,Financials,sic
+ALIT,Industrials,sic
+ALK,Industrials,sic
+ALKS,Health Care,sic
+ALKT,Information Technology,sic
+ALL,Financials,gics
+ALLE,Industrials,gics
+ALLO,Health Care,sic
+ALLT,Information Technology,sic
+ALLY,Financials,sic
+ALM,Materials,sic
+ALMS,Health Care,sic
+ALMU,Information Technology,sic
+ALNT,Information Technology,sic
+ALNY,Health Care,sic
+ALOY,Materials,sic
+ALRM,Information Technology,sic
+ALSN,Consumer Discretionary,sic
+ALT,Health Care,sic
+ALTO,Materials,sic
+ALV,Consumer Discretionary,sic
+ALX,Real Estate,sic
+ALXO,Health Care,sic
+AM,Utilities,sic
+AMAT,Information Technology,gics
+AMBA,Information Technology,sic
+AMBP,Industrials,sic
+AMBQ,Information Technology,sic
+AMBR,Financials,sic
+AMC,unknown,sic
+AMCR,Materials,gics
+AMCX,Communication Services,sic
+AMD,Information Technology,gics
+AME,Industrials,gics
+AMG,Financials,sic
+AMGN,Health Care,gics
+AMH,Real Estate,sic
+AMKR,Information Technology,sic
+AMLX,Health Care,sic
+AMN,Industrials,sic
+AMP,Financials,gics
+AMPH,Health Care,sic
+AMPL,Information Technology,sic
+AMPX,Information Technology,sic
+AMPY,Energy,sic
+AMR,Energy,sic
+AMRC,Industrials,sic
+AMRN,Health Care,sic
+AMRX,Health Care,sic
+AMRZ,Materials,sic
+AMSC,Industrials,sic
+AMSF,Financials,sic
+AMT,Real Estate,gics
+AMTM,Industrials,sic
+AMTX,Materials,sic
+AMWL,Industrials,sic
+AMZN,Consumer Discretionary,gics
+AN,Consumer Discretionary,sic
+ANAB,Health Care,sic
+ANDE,unknown,sic
+ANET,Information Technology,gics
+ANF,Consumer Discretionary,sic
+ANGI,Industrials,sic
+ANGO,Health Care,sic
+ANIK,Health Care,sic
+ANIP,Health Care,sic
+ANIX,Health Care,sic
+ANNX,Health Care,sic
+ANVS,Health Care,sic
+AOD,unknown,none
+AON,Financials,gics
+AORT,Health Care,sic
+AOS,Industrials,gics
+AOSL,Information Technology,sic
+AP,Industrials,sic
+APA,Energy,gics
+APAM,Financials,sic
+APD,Materials,gics
+APEI,unknown,sic
+APG,Industrials,sic
+APH,Information Technology,gics
+API,Information Technology,sic
+APLD,Information Technology,sic
+APLE,Real Estate,sic
+APO,Financials,gics
+APOG,Materials,sic
+APP,Communication Services,gics
+APPF,Information Technology,sic
+APPN,Information Technology,sic
+APPS,Financials,sic
+APT,Health Care,sic
+APTV,Consumer Discretionary,gics
+AQB,Consumer Staples,sic
+AQMS,Materials,sic
+AQN,Utilities,sic
+AQST,Health Care,sic
+AR,Energy,sic
+ARCB,Industrials,sic
+ARCC,unknown,none
+ARCO,Consumer Discretionary,sic
+ARCT,Health Care,sic
+ARDC,unknown,none
+ARDX,Health Care,sic
+ARE,Real Estate,gics
+ARES,Financials,gics
+ARGX,Health Care,sic
+ARHS,Consumer Discretionary,sic
+ARIS,Materials,sic
+ARLO,Industrials,sic
+ARLP,Energy,sic
+ARM,Information Technology,sic
+ARMK,Consumer Discretionary,sic
+ARMP,Health Care,sic
+AROC,Utilities,sic
+ARQ,Materials,sic
+ARQQ,Information Technology,sic
+ARQT,Health Care,sic
+ARR,Real Estate,sic
+ARRY,Information Technology,sic
+ARVN,Health Care,sic
+ARW,Industrials,sic
+ARWR,Health Care,sic
+ARX,Financials,sic
+AS,Consumer Discretionary,sic
+ASA,unknown,none
+ASAN,Information Technology,sic
+ASB,Financials,sic
+ASC,Industrials,sic
+ASG,unknown,none
+ASGI,unknown,none
+ASH,unknown,sic
+ASIX,Materials,sic
+ASLE,Industrials,sic
+ASM,Materials,sic
+ASMB,Health Care,sic
+ASML,Industrials,sic
+ASND,Health Care,sic
+ASO,Consumer Discretionary,sic
+ASPI,Materials,sic
+ASPN,Industrials,sic
+ASPS,Industrials,sic
+ASR,Industrials,sic
+ASST,Financials,sic
+ASTE,Industrials,sic
+ASTH,Industrials,sic
+ASTL,Materials,sic
+ASTS,Communication Services,sic
+ASUR,Information Technology,sic
+ASX,Information Technology,sic
+ASYS,Industrials,sic
+ATAT,Consumer Discretionary,sic
+ATEC,Health Care,sic
+ATEN,Information Technology,sic
+ATEX,Communication Services,sic
+ATHE,Health Care,sic
+ATI,Materials,sic
+ATLC,Financials,sic
+ATMU,Consumer Discretionary,sic
+ATNI,Communication Services,sic
+ATNM,Health Care,sic
+ATO,Utilities,gics
+ATOM,Information Technology,sic
+ATOS,Health Care,sic
+ATR,Consumer Discretionary,sic
+ATRA,Health Care,sic
+ATRC,Health Care,sic
+ATRO,Industrials,sic
+ATYR,Health Care,sic
+AU,Materials,sic
+AUB,Financials,sic
+AUDC,Information Technology,sic
+AUGO,Materials,sic
+AUPH,Health Care,sic
+AUR,Information Technology,sic
+AUTL,Health Care,sic
+AVA,Utilities,sic
+AVAH,Health Care,sic
+AVAV,Industrials,sic
+AVBH,Financials,sic
+AVD,Materials,sic
+AVGO,Information Technology,gics
+AVIR,Health Care,sic
+AVK,unknown,none
+AVNT,Materials,sic
+AVNW,Information Technology,sic
+AVPT,Information Technology,sic
+AVT,Industrials,sic
+AVTR,Information Technology,sic
+AVTX,Health Care,sic
+AVXL,Health Care,sic
+AVY,Materials,gics
+AWF,unknown,none
+AWI,Consumer Discretionary,sic
+AWK,Utilities,gics
+AWP,unknown,none
+AWR,Utilities,sic
+AWRE,Information Technology,sic
+AX,Financials,sic
+AXGN,Health Care,sic
+AXON,Industrials,gics
+AXP,Financials,gics
+AXR,Real Estate,sic
+AXS,Financials,sic
+AXSM,Health Care,sic
+AXTA,Materials,sic
+AXTI,Information Technology,sic
+AYA,Materials,sic
+AYI,Industrials,sic
+AYTU,Health Care,sic
+AZN,Health Care,sic
+AZO,Consumer Discretionary,gics
+AZTA,Industrials,sic
+AZZ,Industrials,sic
+B,Materials,sic
+BA,Industrials,gics
+BABA,Industrials,sic
+BAC,Financials,gics
+BAH,Industrials,sic
+BAK,Materials,sic
+BALL,Materials,gics
+BAM,Financials,sic
+BANC,Financials,sic
+BAND,Information Technology,sic
+BANF,Financials,sic
+BANR,Financials,sic
+BAP,Financials,sic
+BARK,Consumer Discretionary,sic
+BATL,Energy,sic
+BATRK,Consumer Discretionary,sic
+BAX,Health Care,gics
+BB,Information Technology,sic
+BBAI,Information Technology,sic
+BBAR,Financials,sic
+BBD,Financials,sic
+BBDC,unknown,none
+BBIO,Health Care,sic
+BBNX,Health Care,sic
+BBSI,Industrials,sic
+BBT,Financials,sic
+BBVA,Financials,sic
+BBW,Consumer Discretionary,sic
+BBWI,Consumer Discretionary,sic
+BBY,Consumer Discretionary,gics
+BC,Industrials,sic
+BCAT,unknown,none
+BCC,Industrials,sic
+BCE,Communication Services,sic
+BCH,Financials,sic
+BCIC,unknown,none
+BCO,Industrials,sic
+BCPC,Materials,sic
+BCRX,Health Care,sic
+BCS,Financials,sic
+BCSF,unknown,none
+BCTX,Health Care,sic
+BCX,unknown,none
+BCYC,Health Care,sic
+BDC,Materials,sic
+BDJ,unknown,none
+BDL,Consumer Discretionary,sic
+BDN,Real Estate,sic
+BDTX,Health Care,sic
+BDX,Health Care,gics
+BE,Industrials,gics
+BEAM,Health Care,sic
+BEEM,Information Technology,sic
+BEKE,Real Estate,sic
+BELFA,Information Technology,sic
+BELFB,Information Technology,sic
+BEN,Financials,gics
+BEP,Utilities,sic
+BEPC,Utilities,sic
+BETA,Industrials,sic
+BF-A,Consumer Staples,sic
+BF-B,Consumer Staples,gics
+BFAM,unknown,sic
+BFC,Financials,sic
+BFH,Financials,sic
+BFLY,Health Care,sic
+BFS,Real Estate,sic
+BG,Consumer Staples,gics
+BGB,unknown,none
+BGC,Financials,sic
+BGH,unknown,none
+BGR,unknown,none
+BGS,Consumer Staples,sic
+BGSF,Industrials,sic
+BGT,unknown,none
+BGX,unknown,none
+BGY,unknown,none
+BH,Consumer Discretionary,sic
+BH-A,Consumer Discretionary,sic
+BHC,Health Care,sic
+BHE,Information Technology,sic
+BHF,Financials,sic
+BHP,Materials,sic
+BHR,Real Estate,sic
+BHVN,Health Care,sic
+BIIB,Health Care,gics
+BILI,Information Technology,sic
+BILL,Information Technology,sic
+BIO,Information Technology,sic
+BIP,Utilities,sic
+BIRK,Consumer Discretionary,sic
+BIT,unknown,none
+BJ,Consumer Discretionary,sic
+BJRI,Consumer Discretionary,sic
+BKD,Health Care,sic
+BKE,Consumer Discretionary,sic
+BKKT,Financials,sic
+BKNG,Consumer Discretionary,gics
+BKR,Energy,gics
+BKSY,Information Technology,sic
+BKT,unknown,sic
+BKTI,Information Technology,sic
+BKU,Financials,sic
+BKV,Energy,sic
+BL,Information Technology,sic
+BLBD,Consumer Discretionary,sic
+BLCO,Health Care,sic
+BLDP,Industrials,sic
+BLDR,Consumer Discretionary,sic
+BLK,Financials,gics
+BLKB,Information Technology,sic
+BLLN,Health Care,sic
+BLMN,Consumer Discretionary,sic
+BLND,Information Technology,sic
+BLRX,Health Care,sic
+BLSH,Financials,sic
+BLTE,Health Care,sic
+BLW,unknown,none
+BLX,Financials,sic
+BLZE,Information Technology,sic
+BMA,Financials,sic
+BMBL,Information Technology,sic
+BME,unknown,none
+BMEA,Health Care,sic
+BMEZ,unknown,none
+BMI,Information Technology,sic
+BMNR,Financials,sic
+BMO,Financials,sic
+BMRA,Health Care,sic
+BMRC,Financials,sic
+BMRN,Health Care,sic
+BMY,Health Care,gics
+BN,Real Estate,sic
+BNAI,Information Technology,sic
+BNED,Consumer Discretionary,sic
+BNGO,Information Technology,sic
+BNKK,Financials,sic
+BNL,Real Estate,sic
+BNR,Health Care,sic
+BNS,Financials,sic
+BNTX,Health Care,sic
+BNY,Financials,gics
+BOE,unknown,none
+BOH,Financials,sic
+BOKF,Financials,sic
+BOOM,Materials,sic
+BOOT,Consumer Discretionary,sic
+BORR,Energy,sic
+BOW,Financials,sic
+BOX,Information Technology,sic
+BOXL,unknown,sic
+BP,Energy,sic
+BPOP,Financials,sic
+BR,Industrials,gics
+BRBR,Consumer Staples,sic
+BRC,unknown,sic
+BRK-A,Financials,sic
+BRK-B,Financials,gics
+BRKR,Information Technology,sic
+BRO,Financials,gics
+BROS,Consumer Discretionary,sic
+BRSL,Consumer Discretionary,sic
+BRSP,Real Estate,sic
+BRT,Real Estate,sic
+BRUN,Information Technology,sic
+BRW,unknown,none
+BRX,Real Estate,sic
+BRZE,Information Technology,sic
+BSAC,Financials,sic
+BSET,Consumer Discretionary,sic
+BSIN,Energy,sic
+BSL,unknown,none
+BSM,Energy,sic
+BST,unknown,none
+BSTZ,unknown,none
+BSX,Health Care,gics
+BSY,Information Technology,sic
+BTBT,Financials,sic
+BTCS,Financials,sic
+BTCT,Financials,sic
+BTDR,Financials,sic
+BTE,Energy,sic
+BTG,Materials,sic
+BTI,Consumer Staples,sic
+BTO,unknown,none
+BTSG,Health Care,sic
+BTT,unknown,none
+BTU,Energy,sic
+BTX,unknown,none
+BTZ,unknown,none
+BUD,Consumer Staples,sic
+BUI,unknown,none
+BULL,Financials,sic
+BUR,Financials,sic
+BURL,Consumer Discretionary,sic
+BUSE,Financials,sic
+BV,Consumer Staples,sic
+BVN,Materials,sic
+BW,Industrials,sic
+BWA,Consumer Discretionary,sic
+BWEN,Materials,sic
+BWG,unknown,none
+BWIN,Financials,sic
+BWXT,Industrials,sic
+BX,Financials,gics
+BXC,Industrials,sic
+BXMT,Real Estate,sic
+BXP,Real Estate,gics
+BXSL,unknown,none
+BYD,Consumer Discretionary,sic
+BYND,Consumer Staples,sic
+BYRN,Information Technology,sic
+BZ,Information Technology,sic
+BZUN,Consumer Discretionary,sic
+C,Financials,gics
+CAAS,Consumer Discretionary,sic
+CABA,Health Care,sic
+CABO,Communication Services,sic
+CAC,Financials,sic
+CACC,Financials,sic
+CACI,Information Technology,sic
+CAE,Information Technology,sic
+CAF,unknown,none
+CAG,Consumer Staples,sic
+CAH,Health Care,gics
+CAI,Health Care,sic
+CAKE,Consumer Discretionary,sic
+CAL,Consumer Discretionary,sic
+CALM,Consumer Staples,sic
+CALX,Communication Services,sic
+CALY,Consumer Discretionary,sic
+CAMT,Information Technology,sic
+CANG,Financials,sic
+CAPL,Energy,sic
+CAPR,Health Care,sic
+CAR,Consumer Discretionary,sic
+CARG,Information Technology,sic
+CARR,Industrials,gics
+CARS,Information Technology,sic
+CART,Industrials,sic
+CASH,Financials,sic
+CASK,unknown,sic
+CASS,Industrials,sic
+CASY,Consumer Staples,gics
+CAT,Industrials,gics
+CATO,Consumer Discretionary,sic
+CATX,Health Care,sic
+CATY,Financials,sic
+CAVA,Consumer Discretionary,sic
+CB,Financials,gics
+CBAT,Information Technology,sic
+CBK,Financials,sic
+CBRE,Real Estate,gics
+CBRL,Consumer Discretionary,sic
+CBSH,Financials,sic
+CBT,Materials,sic
+CBU,Financials,sic
+CC,Materials,sic
+CCB,Financials,sic
+CCBG,Financials,sic
+CCC,Information Technology,sic
+CCCC,Health Care,sic
+CCD,unknown,none
+CCEC,Industrials,sic
+CCEL,Health Care,sic
+CCEP,Consumer Staples,sic
+CCI,Real Estate,gics
+CCJ,Materials,sic
+CCK,Industrials,sic
+CCL,Consumer Discretionary,gics
+CCM,Health Care,sic
+CCOI,Communication Services,sic
+CCS,Industrials,sic
+CCU,Consumer Staples,sic
+CDE,Materials,sic
+CDLX,Information Technology,sic
+CDNA,Health Care,sic
+CDNS,Information Technology,gics
+CDP,Real Estate,sic
+CDRE,Health Care,sic
+CDW,Information Technology,gics
+CDXS,Materials,sic
+CDZI,Utilities,sic
+CE,Materials,sic
+CEE,unknown,none
+CEG,Utilities,gics
+CELC,Health Care,sic
+CELH,Consumer Staples,sic
+CELU,Health Care,sic
+CENN,Consumer Discretionary,sic
+CENT,unknown,sic
+CENTA,unknown,sic
+CENX,Materials,sic
+CEPU,Utilities,sic
+CERS,Health Care,sic
+CERT,Information Technology,sic
+CET,unknown,none
+CEVA,Information Technology,sic
+CF,Materials,gics
+CFBK,Financials,sic
+CFFI,Financials,sic
+CFFN,Financials,sic
+CFG,Financials,gics
+CG,Financials,sic
+CGAU,Materials,sic
+CGBD,unknown,none
+CGEM,Health Care,sic
+CGEN,Health Care,sic
+CGNT,Information Technology,sic
+CGNX,Information Technology,sic
+CGON,Health Care,sic
+CHCI,Real Estate,sic
+CHCO,Financials,sic
+CHCT,Real Estate,sic
+CHD,Consumer Staples,gics
+CHDN,Consumer Discretionary,sic
+CHE,Health Care,sic
+CHEF,Consumer Staples,sic
+CHGG,unknown,sic
+CHH,Consumer Discretionary,sic
+CHI,unknown,none
+CHKP,Information Technology,sic
+CHMI,Real Estate,sic
+CHNR,Materials,sic
+CHPT,Information Technology,sic
+CHRD,Energy,sic
+CHRN,Industrials,sic
+CHRS,Health Care,sic
+CHRW,Industrials,gics
+CHT,Communication Services,sic
+CHTR,Communication Services,gics
+CHW,unknown,none
+CHWY,Consumer Discretionary,sic
+CHY,unknown,none
+CHYM,Financials,sic
+CI,Health Care,gics
+CIA,Financials,sic
+CIEN,Information Technology,gics
+CIFR,Financials,sic
+CIG,Utilities,sic
+CIGI,Real Estate,sic
+CII,unknown,none
+CIM,Real Estate,sic
+CINF,Financials,gics
+CL,Consumer Staples,gics
+CLAR,Consumer Discretionary,sic
+CLB,Energy,sic
+CLBK,Financials,sic
+CLBT,Information Technology,sic
+CLDT,Real Estate,sic
+CLDX,Health Care,sic
+CLF,Materials,sic
+CLFD,Information Technology,sic
+CLH,Utilities,sic
+CLIR,Information Technology,sic
+CLLS,Health Care,sic
+CLM,unknown,none
+CLMT,Energy,sic
+CLNE,Utilities,sic
+CLOV,Financials,sic
+CLPT,Health Care,sic
+CLS,Information Technology,sic
+CLSK,Financials,sic
+CLVT,Information Technology,sic
+CLW,Materials,sic
+CLWT,Industrials,sic
+CLX,Consumer Staples,gics
+CM,Financials,sic
+CMBT,Industrials,sic
+CMC,Materials,sic
+CMCO,Industrials,sic
+CMCSA,Communication Services,gics
+CME,Financials,gics
+CMG,Consumer Discretionary,gics
+CMI,Industrials,gics
+CMP,Materials,sic
+CMPR,Communication Services,sic
+CMPS,Health Care,sic
+CMRC,Information Technology,sic
+CMRE,Industrials,sic
+CMS,Utilities,gics
+CMT,Consumer Discretionary,sic
+CMTG,Real Estate,sic
+CMTL,Information Technology,sic
+CNA,Financials,sic
+CNC,Health Care,gics
+CNDT,Industrials,sic
+CNET,Information Technology,sic
+CNH,Industrials,sic
+CNI,Industrials,sic
+CNK,unknown,sic
+CNM,Industrials,sic
+CNMD,Health Care,sic
+CNNE,Consumer Discretionary,sic
+CNO,Financials,sic
+CNOB,Financials,sic
+CNP,Utilities,gics
+CNQ,Energy,sic
+CNR,Energy,sic
+CNS,Financials,sic
+CNVS,unknown,sic
+CNX,Energy,sic
+CNXC,Industrials,sic
+CNXN,Industrials,sic
+COCO,Consumer Staples,sic
+COCP,Health Care,sic
+CODA,unknown,sic
+CODI,Consumer Discretionary,sic
+CODX,Health Care,sic
+COF,Financials,gics
+COGT,Health Care,sic
+COHN,Financials,sic
+COHR,Information Technology,gics
+COHU,Information Technology,sic
+COIN,Financials,gics
+COKE,Consumer Staples,sic
+COLB,Financials,sic
+COLD,Real Estate,sic
+COLL,Health Care,sic
+COLM,Consumer Discretionary,sic
+COMP,Real Estate,sic
+CON,Health Care,sic
+COO,Health Care,gics
+COP,Energy,gics
+COR,Health Care,gics
+CORT,Health Care,sic
+CORZ,Financials,sic
+COST,Consumer Staples,gics
+COTY,Consumer Staples,sic
+COUR,Information Technology,sic
+CP,Industrials,sic
+CPA,Industrials,sic
+CPAY,Financials,gics
+CPB,Consumer Staples,sic
+CPF,Financials,sic
+CPK,Utilities,sic
+CPNG,Consumer Discretionary,sic
+CPRI,Consumer Discretionary,sic
+CPRT,Industrials,gics
+CPS,Consumer Discretionary,sic
+CPSH,Materials,sic
+CPSS,Financials,sic
+CPT,Real Estate,gics
+CQP,Utilities,sic
+CR,Industrials,sic
+CRAI,unknown,sic
+CRBG,Financials,sic
+CRBP,Health Care,sic
+CRBU,Health Care,sic
+CRC,Energy,sic
+CRCL,Financials,sic
+CRD-B,Financials,sic
+CRDF,Health Care,sic
+CRDO,Information Technology,sic
+CRF,unknown,none
+CRGY,Energy,sic
+CRH,Materials,gics
+CRI,Consumer Discretionary,sic
+CRK,Energy,sic
+CRL,Health Care,gics
+CRM,Information Technology,gics
+CRMD,Health Care,sic
+CRML,Materials,sic
+CRMT,Consumer Discretionary,sic
+CRNC,Information Technology,sic
+CRNT,Information Technology,sic
+CRON,Health Care,sic
+CROX,Consumer Discretionary,sic
+CRS,Materials,sic
+CRSP,Health Care,sic
+CRSR,Information Technology,sic
+CRT,Financials,sic
+CRTO,Industrials,sic
+CRUS,Information Technology,sic
+CRVL,Financials,sic
+CRVS,Health Care,sic
+CRWD,Information Technology,gics
+CRWV,Information Technology,sic
+CSBR,Health Care,sic
+CSCO,Information Technology,gics
+CSGP,Real Estate,gics
+CSIQ,Information Technology,sic
+CSL,Consumer Discretionary,sic
+CSQ,unknown,none
+CSR,Real Estate,sic
+CSTE,Materials,sic
+CSTL,Health Care,sic
+CSTM,Materials,sic
+CSV,unknown,sic
+CSW,Materials,sic
+CSWC,unknown,none
+CSX,Industrials,gics
+CTAS,Industrials,gics
+CTBI,Financials,sic
+CTEV,Industrials,sic
+CTKB,Information Technology,sic
+CTMX,Health Care,sic
+CTO,Real Estate,sic
+CTRE,Real Estate,sic
+CTRI,Utilities,sic
+CTRM,Industrials,sic
+CTRN,Consumer Discretionary,sic
+CTS,Information Technology,sic
+CTSH,Information Technology,gics
+CTVA,Consumer Staples,sic
+CUBE,Real Estate,sic
+CUBI,Financials,sic
+CUE,Health Care,sic
+CULP,unknown,sic
+CURB,Real Estate,sic
+CURI,Communication Services,sic
+CUZ,Real Estate,sic
+CVBF,Financials,sic
+CVCO,Materials,sic
+CVE,Energy,sic
+CVEO,Consumer Discretionary,sic
+CVGI,Consumer Discretionary,sic
+CVI,Energy,sic
+CVLG,Industrials,sic
+CVLT,Information Technology,sic
+CVM,Health Care,sic
+CVNA,Consumer Discretionary,gics
+CVS,Health Care,gics
+CVSA,unknown,sic
+CVV,Industrials,sic
+CVX,Energy,gics
+CW,Industrials,sic
+CWCO,Utilities,sic
+CWEN,Utilities,sic
+CWH,Consumer Discretionary,sic
+CWK,Real Estate,sic
+CWST,Industrials,sic
+CWT,Utilities,sic
+CX,Materials,sic
+CXAI,Information Technology,sic
+CXM,Information Technology,sic
+CXT,Industrials,sic
+CXW,Real Estate,sic
+CYD,Industrials,sic
+CYH,Health Care,sic
+CYPH,Financials,sic
+CYRX,Health Care,sic
+CYTK,Health Care,sic
+CZR,Consumer Discretionary,sic
+D,Utilities,gics
+DAC,Industrials,sic
+DAIO,Information Technology,sic
+DAKT,unknown,sic
+DAL,Industrials,gics
+DAN,Consumer Discretionary,sic
+DAR,Consumer Staples,sic
+DASH,Consumer Discretionary,gics
+DAVA,Information Technology,sic
+DAVE,Financials,sic
+DB,Financials,sic
+DBD,Information Technology,sic
+DBI,Consumer Discretionary,sic
+DBL,unknown,none
+DBVT,Health Care,sic
+DBX,Information Technology,sic
+DCH,Consumer Discretionary,sic
+DCI,Industrials,sic
+DCO,Industrials,sic
+DCOM,Financials,sic
+DD,Industrials,gics
+DDD,Information Technology,sic
+DDOG,Information Technology,gics
+DE,Industrials,gics
+DEA,Real Estate,sic
+DECK,Consumer Discretionary,gics
+DEI,Real Estate,sic
+DELL,Information Technology,gics
+DEO,Consumer Staples,sic
+DFDV,Financials,sic
+DFH,Industrials,sic
+DFIN,Industrials,sic
+DFTX,Health Care,sic
+DG,Consumer Staples,gics
+DGII,Information Technology,sic
+DGX,Health Care,gics
+DGXX,Financials,sic
+DH,Information Technology,sic
+DHC,Real Estate,sic
+DHF,unknown,none
+DHI,Consumer Discretionary,gics
+DHR,Health Care,gics
+DHT,Industrials,sic
+DHX,Industrials,sic
+DHY,unknown,none
+DIN,Consumer Discretionary,sic
+DINO,Energy,sic
+DIOD,Information Technology,sic
+DIS,Communication Services,gics
+DJCO,Communication Services,sic
+DJT,Information Technology,sic
+DK,Energy,sic
+DKL,Energy,sic
+DKNG,Consumer Discretionary,sic
+DKS,Consumer Discretionary,sic
+DLB,Financials,sic
+DLNG,Industrials,sic
+DLO,Industrials,sic
+DLPN,unknown,sic
+DLR,Real Estate,gics
+DLTH,Consumer Discretionary,sic
+DLTR,Consumer Staples,gics
+DLX,Communication Services,sic
+DLY,unknown,none
+DMC,Consumer Staples,sic
+DMLP,Energy,sic
+DMO,unknown,none
+DMRC,Information Technology,sic
+DNA,Health Care,sic
+DNLI,Health Care,sic
+DNN,Materials,sic
+DNOW,Industrials,sic
+DNP,unknown,none
+DNTH,Health Care,sic
+DNUT,Consumer Staples,sic
+DOC,Real Estate,gics
+DOCN,Information Technology,sic
+DOCS,Information Technology,sic
+DOCU,Information Technology,sic
+DOLE,Consumer Staples,sic
+DOMH,Financials,sic
+DOO,Industrials,sic
+DORM,Consumer Discretionary,sic
+DOV,Industrials,gics
+DOW,Materials,gics
+DOX,Information Technology,sic
+DOYU,Information Technology,sic
+DPG,unknown,none
+DPRO,Industrials,sic
+DPZ,Consumer Discretionary,gics
+DRD,Materials,sic
+DRH,Real Estate,sic
+DRI,Consumer Discretionary,gics
+DRK,Financials,sic
+DRS,unknown,sic
+DRUG,Health Care,sic
+DRVN,Consumer Discretionary,sic
+DSGX,Information Technology,sic
+DSL,unknown,none
+DSS,Materials,sic
+DSU,unknown,none
+DSX,Industrials,sic
+DT,Information Technology,sic
+DTE,Utilities,gics
+DTIL,Health Care,sic
+DTM,Utilities,sic
+DUK,Utilities,gics
+DUOL,Information Technology,sic
+DV,Information Technology,sic
+DVA,Health Care,gics
+DVN,Energy,gics
+DWSN,Energy,sic
+DX,Real Estate,sic
+DXC,Information Technology,sic
+DXCM,Health Care,gics
+DXPE,Industrials,sic
+DXYZ,unknown,none
+DY,Industrials,sic
+DYN,Health Care,sic
+E,Energy,sic
+EAD,unknown,none
+EAF,Industrials,sic
+EARN,Real Estate,sic
+EAT,Consumer Discretionary,sic
+EBAY,Consumer Discretionary,gics
+EBC,Financials,sic
+EBF,Communication Services,sic
+EBON,Financials,sic
+EBS,Health Care,sic
+EC,Energy,sic
+ECAT,unknown,none
+ECC,unknown,none
+ECG,Industrials,sic
+ECHO,Communication Services,gics
+ECL,Materials,gics
+ECO,Industrials,sic
+ECPG,Financials,sic
+ECVT,Materials,sic
+ED,Utilities,gics
+EDD,unknown,none
+EDF,unknown,none
+EDIT,Health Care,sic
+EDN,Utilities,sic
+EDU,unknown,sic
+EE,Utilities,sic
+EEFT,Financials,sic
+EFC,Real Estate,sic
+EFOI,Industrials,sic
+EFOR,Industrials,sic
+EFR,unknown,none
+EFSC,Financials,sic
+EFSI,Financials,sic
+EFT,unknown,none
+EFX,Industrials,gics
+EG,Financials,gics
+EGAN,Information Technology,sic
+EGBN,Financials,sic
+EGHT,Information Technology,sic
+EGO,Materials,sic
+EGP,Real Estate,sic
+EGY,Energy,sic
+EH,Industrials,sic
+EHC,Health Care,sic
+EHI,unknown,none
+EIC,unknown,none
+EIG,Financials,sic
+EIX,Utilities,gics
+EJH,unknown,sic
+EL,Consumer Staples,gics
+ELAN,Health Care,sic
+ELDN,Health Care,sic
+ELF,Consumer Staples,sic
+ELS,Real Estate,sic
+ELTK,Information Technology,sic
+ELV,Health Care,gics
+ELVN,Health Care,sic
+EMA,Utilities,sic
+EMBC,Health Care,sic
+EMBJ,Industrials,sic
+EMD,unknown,none
+EME,Industrials,gics
+EMF,unknown,none
+EML,Industrials,sic
+EMN,Materials,sic
+EMO,unknown,none
+EMR,Industrials,gics
+ENB,Energy,sic
+ENIC,Utilities,sic
+ENOV,Health Care,sic
+ENPH,Information Technology,sic
+ENR,Information Technology,sic
+ENS,Information Technology,sic
+ENSG,Health Care,sic
+ENTA,Health Care,sic
+ENTG,Consumer Discretionary,sic
+ENVA,Financials,sic
+ENVX,Information Technology,sic
+EOCN,Health Care,sic
+EOD,unknown,none
+EOG,Energy,gics
+EOI,unknown,none
+EOLS,Health Care,sic
+EOS,unknown,none
+EOSE,Information Technology,sic
+EOT,unknown,none
+EPAC,Industrials,sic
+EPAM,Information Technology,sic
+EPC,Consumer Staples,sic
+EPD,Utilities,sic
+EPM,Energy,sic
+EPR,Real Estate,sic
+EPRT,Real Estate,sic
+EQ,Health Care,sic
+EQBK,Financials,sic
+EQH,Financials,sic
+EQIX,Real Estate,gics
+EQNR,Energy,sic
+EQT,Energy,gics
+EQX,Materials,sic
+ERAS,Health Care,sic
+ERC,unknown,none
+ERH,unknown,none
+ERIC,Information Technology,sic
+ERIE,Financials,gics
+ERII,Industrials,sic
+ERNA,Health Care,sic
+ERO,Materials,sic
+ES,Utilities,gics
+ESAB,Industrials,sic
+ESE,Information Technology,sic
+ESEA,Industrials,sic
+ESI,Materials,sic
+ESLT,Industrials,sic
+ESNT,Financials,sic
+ESRT,Real Estate,sic
+ESS,Real Estate,gics
+ESTA,Health Care,sic
+ESTC,Information Technology,sic
+ETB,unknown,none
+ETD,Consumer Discretionary,sic
+ETG,unknown,none
+ETJ,unknown,none
+ETN,Industrials,gics
+ETO,unknown,none
+ETON,Health Care,sic
+ETOR,Financials,sic
+ETR,Utilities,gics
+ETSY,Industrials,sic
+ETV,unknown,none
+ETW,unknown,none
+ETY,unknown,none
+EVC,Communication Services,sic
+EVER,Information Technology,sic
+EVF,unknown,none
+EVG,unknown,none
+EVGO,Consumer Discretionary,sic
+EVH,Industrials,sic
+EVLV,Information Technology,sic
+EVN,unknown,none
+EVO,Health Care,sic
+EVR,Financials,sic
+EVRG,Utilities,gics
+EVT,unknown,none
+EVTC,Information Technology,sic
+EVV,unknown,none
+EW,Health Care,gics
+EWBC,Financials,sic
+EWTX,Health Care,sic
+EXC,Utilities,gics
+EXE,Energy,gics
+EXEL,Health Care,sic
+EXG,unknown,none
+EXK,Materials,sic
+EXLS,Industrials,sic
+EXP,Materials,sic
+EXPD,Industrials,gics
+EXPE,Consumer Discretionary,gics
+EXPO,Industrials,sic
+EXR,Real Estate,gics
+EXTR,Information Technology,sic
+EYE,Health Care,sic
+EYPT,Information Technology,sic
+EZPW,Consumer Discretionary,sic
+F,Consumer Discretionary,gics
+FA,Information Technology,sic
+FABC,Communication Services,sic
+FAF,Financials,sic
+FANG,Energy,gics
+FAST,Industrials,gics
+FATE,Health Care,sic
+FAX,unknown,none
+FBIN,Materials,sic
+FBIO,Health Care,sic
+FBK,Financials,sic
+FBNC,Financials,sic
+FBP,Financials,sic
+FC,Industrials,sic
+FCBC,Financials,sic
+FCEL,Industrials,sic
+FCF,Financials,sic
+FCFS,Consumer Discretionary,sic
+FCN,Industrials,sic
+FCNCA,Financials,sic
+FCPT,Real Estate,sic
+FCX,Materials,gics
+FDMT,Health Care,sic
+FDS,Financials,gics
+FDUS,unknown,none
+FDX,Industrials,gics
+FE,Utilities,gics
+FEIM,Information Technology,sic
+FELE,Industrials,sic
+FER,Industrials,sic
+FERG,Industrials,gics
+FET,Industrials,sic
+FF,Materials,sic
+FFA,unknown,none
+FFAI,Consumer Discretionary,sic
+FFBC,Financials,sic
+FFIN,Financials,sic
+FFIV,Information Technology,gics
+FFR,Financials,sic
+FG,Financials,sic
+FHB,Financials,sic
+FHI,Financials,sic
+FHN,Financials,sic
+FIBK,Financials,sic
+FICO,Information Technology,gics
+FIG,Information Technology,sic
+FIGR,Financials,sic
+FIGS,Consumer Discretionary,sic
+FINV,Financials,sic
+FIP,Industrials,sic
+FIRY,Information Technology,sic
+FIS,Financials,gics
+FISI,Financials,sic
+FISV,Financials,gics
+FITB,Financials,gics
+FIVE,Consumer Discretionary,sic
+FIVN,Information Technology,sic
+FIX,Industrials,gics
+FIZZ,Consumer Staples,sic
+FLEX,Information Technology,gics
+FLG,Financials,sic
+FLGT,Health Care,sic
+FLNC,Information Technology,sic
+FLNG,Industrials,sic
+FLNT,Industrials,sic
+FLO,Consumer Staples,sic
+FLR,Industrials,sic
+FLS,Industrials,sic
+FLUT,Information Technology,sic
+FLWS,Consumer Discretionary,sic
+FLXS,Consumer Discretionary,sic
+FLY,Industrials,sic
+FLYW,Industrials,sic
+FMC,Materials,sic
+FMS,Health Care,sic
+FMX,Consumer Staples,sic
+FMY,unknown,none
+FN,Information Technology,sic
+FNB,Financials,sic
+FND,Consumer Discretionary,sic
+FNF,Financials,sic
+FNKO,Consumer Discretionary,sic
+FNLC,Financials,sic
+FNV,Materials,sic
+FOF,unknown,none
+FOR,Real Estate,sic
+FORM,Information Technology,sic
+FORR,Industrials,sic
+FOSL,unknown,sic
+FOUR,Industrials,sic
+FOX,Communication Services,gics
+FOXA,Communication Services,gics
+FOXF,Industrials,sic
+FPH,Real Estate,sic
+FPI,Real Estate,sic
+FR,Real Estate,sic
+FRA,unknown,none
+FRD,Materials,sic
+FRHC,Financials,sic
+FRME,Financials,sic
+FRMI,Real Estate,sic
+FRMM,Financials,sic
+FRO,Industrials,sic
+FROG,Information Technology,sic
+FRPT,Consumer Staples,sic
+FRSH,Information Technology,sic
+FRSX,Information Technology,sic
+FRT,Real Estate,gics
+FSCO,unknown,none
+FSK,unknown,none
+FSLR,Information Technology,gics
+FSLY,Information Technology,sic
+FSM,Materials,sic
+FSP,Real Estate,sic
+FSS,Consumer Discretionary,sic
+FSTR,Industrials,sic
+FSV,Real Estate,sic
+FTAI,Industrials,sic
+FTDR,Industrials,sic
+FTEK,Industrials,sic
+FTF,unknown,none
+FTFT,Industrials,sic
+FTHY,unknown,none
+FTI,Industrials,sic
+FTK,Materials,sic
+FTNT,Information Technology,gics
+FTRE,Health Care,sic
+FTS,Utilities,sic
+FTV,Industrials,gics
+FUBO,Communication Services,sic
+FUL,Materials,sic
+FULC,Health Care,sic
+FULT,Financials,sic
+FUN,Consumer Discretionary,sic
+FUTU,Financials,sic
+FVCB,Financials,sic
+FVRR,Industrials,sic
+FWDI,Financials,sic
+FWONA,Communication Services,sic
+FWONK,Communication Services,sic
+FWRD,Industrials,sic
+FWRG,Consumer Discretionary,sic
+G,Industrials,sic
+GAB,unknown,none
+GABC,Financials,sic
+GAIA,Communication Services,sic
+GAIN,unknown,none
+GALT,Health Care,sic
+GAM,unknown,sic
+GAP,Consumer Discretionary,sic
+GASS,Industrials,sic
+GATX,Industrials,sic
+GAU,Materials,sic
+GBCI,Financials,sic
+GBDC,unknown,none
+GBR,Energy,sic
+GBX,Industrials,sic
+GCMG,Financials,sic
+GCO,Consumer Discretionary,sic
+GCT,Consumer Discretionary,sic
+GD,Industrials,gics
+GDDY,Information Technology,gics
+GDL,unknown,none
+GDO,unknown,none
+GDOT,Financials,sic
+GDRX,Information Technology,sic
+GDS,Information Technology,sic
+GDV,unknown,none
+GDYN,Information Technology,sic
+GE,Industrials,gics
+GEF,Industrials,sic
+GEG,Information Technology,sic
+GEHC,Health Care,gics
+GEL,Energy,sic
+GEN,Information Technology,gics
+GENC,Industrials,sic
+GENI,Consumer Discretionary,sic
+GEO,Industrials,sic
+GEOS,Information Technology,sic
+GERN,Health Care,sic
+GEV,Industrials,gics
+GEVO,Materials,sic
+GF,unknown,sic
+GFF,Industrials,sic
+GFI,Materials,sic
+GFL,Industrials,sic
+GFS,Information Technology,sic
+GGAL,Financials,sic
+GGB,Materials,sic
+GGG,Industrials,sic
+GGN,unknown,none
+GGT,unknown,none
+GH,Health Care,sic
+GHC,unknown,sic
+GHI,Financials,sic
+GHM,Industrials,sic
+GHY,unknown,none
+GIB,Industrials,sic
+GIC,Industrials,sic
+GIGM,Information Technology,sic
+GIII,Consumer Discretionary,sic
+GIL,Consumer Discretionary,sic
+GILD,Health Care,gics
+GILT,Information Technology,sic
+GIS,Consumer Staples,gics
+GKOS,Health Care,sic
+GL,Financials,gics
+GLAD,unknown,none
+GLBE,Information Technology,sic
+GLBS,Industrials,sic
+GLDG,Materials,sic
+GLNG,Industrials,sic
+GLO,unknown,none
+GLOB,Information Technology,sic
+GLP,Energy,sic
+GLPI,Real Estate,sic
+GLQ,unknown,none
+GLRE,Financials,sic
+GLUE,Health Care,sic
+GLW,Information Technology,gics
+GLXY,Financials,sic
+GM,Consumer Discretionary,gics
+GMAB,Health Care,sic
+GME,Consumer Discretionary,sic
+GMED,Health Care,sic
+GNE,Utilities,sic
+GNK,Industrials,sic
+GNL,Real Estate,sic
+GNPX,Health Care,sic
+GNRC,Industrials,gics
+GNSS,Industrials,sic
+GNT,unknown,none
+GNTX,Consumer Discretionary,sic
+GNW,Financials,sic
+GO,Consumer Staples,sic
+GOF,unknown,none
+GOGO,Communication Services,sic
+GOLD,Industrials,sic
+GOLF,Consumer Discretionary,sic
+GOOD,Real Estate,sic
+GOOG,Communication Services,gics
+GOOGL,Communication Services,gics
+GOOS,Consumer Discretionary,sic
+GOSS,Health Care,sic
+GOTU,unknown,sic
+GPC,Consumer Discretionary,gics
+GPCR,Health Care,sic
+GPGI,Financials,sic
+GPI,Consumer Discretionary,sic
+GPK,Materials,sic
+GPMT,Real Estate,sic
+GPN,Financials,gics
+GPOR,Energy,sic
+GPRE,Materials,sic
+GPRK,Energy,sic
+GPRO,unknown,sic
+GPUS,Industrials,sic
+GRAB,Industrials,sic
+GRAL,Health Care,sic
+GRBK,Industrials,sic
+GRC,Industrials,sic
+GRCE,Health Care,sic
+GRDN,Consumer Staples,sic
+GRFS,Health Care,sic
+GRMN,Consumer Discretionary,gics
+GRND,Information Technology,sic
+GRNQ,Industrials,sic
+GROW,Financials,sic
+GRPN,Industrials,sic
+GRRR,Information Technology,sic
+GRWG,Consumer Discretionary,sic
+GS,Financials,gics
+GSAT,Communication Services,sic
+GSBC,Financials,sic
+GSBD,unknown,none
+GSHD,Financials,sic
+GSIT,Information Technology,sic
+GSK,Health Care,sic
+GSL,Industrials,sic
+GSM,Materials,sic
+GT,Consumer Discretionary,sic
+GTE,Energy,sic
+GTES,Industrials,sic
+GTLB,Information Technology,sic
+GTM,Information Technology,sic
+GTN,Communication Services,sic
+GTX,Consumer Discretionary,sic
+GTY,Real Estate,sic
+GUG,unknown,none
+GURE,Materials,sic
+GUT,unknown,none
+GVA,Industrials,sic
+GWRE,Information Technology,sic
+GWW,Industrials,gics
+GXO,Industrials,sic
+GYRE,Health Care,sic
+H,Consumer Discretionary,sic
+HAE,Health Care,sic
+HAFC,Financials,sic
+HAFN,Industrials,sic
+HAL,Energy,gics
+HALO,Health Care,sic
+HAPN,Financials,sic
+HAS,Consumer Discretionary,gics
+HASI,Financials,sic
+HAYW,Industrials,sic
+HBAN,Financials,gics
+HBIO,Information Technology,sic
+HBM,Materials,sic
+HBNC,Financials,sic
+HCA,Health Care,gics
+HCAT,Information Technology,sic
+HCC,Energy,sic
+HCI,Financials,sic
+HCKT,Industrials,sic
+HCM,Health Care,sic
+HCSG,Health Care,sic
+HD,Consumer Discretionary,gics
+HDB,Financials,sic
+HDSN,Industrials,sic
+HE,Utilities,sic
+HEI,Industrials,sic
+HEI-A,Industrials,sic
+HELE,Consumer Discretionary,sic
+HEQ,unknown,none
+HERZ,unknown,none
+HESM,Energy,sic
+HFRO,unknown,none
+HFWA,Financials,sic
+HG,Financials,sic
+HGV,Consumer Discretionary,sic
+HHH,Real Estate,sic
+HHS,Industrials,sic
+HIFS,unknown,none
+HIG,Financials,gics
+HII,Industrials,gics
+HIMS,Health Care,sic
+HIMX,Information Technology,sic
+HIND,Health Care,sic
+HIO,unknown,none
+HIVE,Financials,sic
+HIW,Real Estate,sic
+HIX,unknown,none
+HL,Materials,sic
+HLF,Health Care,sic
+HLI,Financials,sic
+HLIO,Industrials,sic
+HLIT,Information Technology,sic
+HLMN,Industrials,sic
+HLN,Consumer Staples,sic
+HLNE,Financials,sic
+HLT,Consumer Discretionary,gics
+HMC,Consumer Discretionary,sic
+HMN,Financials,sic
+HMY,Materials,sic
+HNGE,Information Technology,sic
+HNI,Consumer Discretionary,sic
+HNRG,Utilities,sic
+HNST,Consumer Discretionary,sic
+HOFT,Consumer Discretionary,sic
+HOG,Industrials,sic
+HOLO,Information Technology,sic
+HOMB,Financials,sic
+HON,Industrials,gics
+HOOD,Financials,gics
+HOPE,Financials,sic
+HOS,Energy,sic
+HOV,Industrials,sic
+HP,Energy,sic
+HPE,Information Technology,gics
+HPF,unknown,none
+HPK,Energy,sic
+HPP,Real Estate,sic
+HPQ,Information Technology,gics
+HQH,unknown,sic
+HQL,unknown,none
+HQY,Industrials,sic
+HR,Real Estate,sic
+HRB,unknown,sic
+HRI,Industrials,sic
+HRL,Consumer Staples,gics
+HRMY,Health Care,sic
+HROW,Health Care,sic
+HRTG,Financials,sic
+HRZN,unknown,none
+HSAI,Industrials,sic
+HSBC,Financials,sic
+HSIC,Health Care,gics
+HST,Real Estate,gics
+HSTM,Information Technology,sic
+HSY,Consumer Staples,gics
+HTB,Financials,sic
+HTD,unknown,none
+HTFL,Health Care,sic
+HTGC,unknown,none
+HTH,Financials,sic
+HTHT,Consumer Discretionary,sic
+HTLD,Industrials,sic
+HTO,Utilities,sic
+HTZ,Consumer Discretionary,sic
+HUBB,Industrials,gics
+HUBS,Information Technology,sic
+HUCK,Information Technology,sic
+HUM,Health Care,gics
+HUN,Materials,sic
+HURC,Information Technology,sic
+HURN,Industrials,sic
+HUT,Financials,sic
+HUYA,Information Technology,sic
+HVT,Consumer Discretionary,sic
+HWC,Financials,sic
+HWKN,unknown,sic
+HWM,Industrials,gics
+HXL,Materials,sic
+HY,Industrials,sic
+HYI,unknown,none
+HYLN,Consumer Discretionary,sic
+HYMC,Materials,sic
+HYT,unknown,none
+HZN,Utilities,sic
+HZO,Consumer Discretionary,sic
+IA,Information Technology,sic
+IAF,unknown,none
+IAG,Materials,sic
+IART,Health Care,sic
+IBCP,Financials,sic
+IBIO,Health Care,sic
+IBKR,Financials,gics
+IBM,Information Technology,gics
+IBN,Financials,sic
+IBP,Industrials,sic
+IBRX,Health Care,sic
+IBTA,Industrials,sic
+ICE,Financials,gics
+ICFI,Industrials,sic
+ICHR,Information Technology,sic
+ICL,Materials,sic
+ICLR,Health Care,sic
+ICUI,Health Care,sic
+IDA,Utilities,sic
+IDCC,Financials,sic
+IDE,unknown,none
+IDR,Materials,sic
+IDT,Communication Services,sic
+IDXX,Health Care,gics
+IDYA,Health Care,sic
+IE,Materials,sic
+IEP,Energy,sic
+IESC,Industrials,sic
+IEX,Industrials,gics
+IFF,Materials,gics
+IFN,unknown,none
+IFRX,Health Care,sic
+IFS,Financials,sic
+IGA,unknown,none
+IGC,Health Care,sic
+IGD,unknown,none
+IGI,unknown,none
+IGIC,Financials,sic
+IGR,unknown,none
+IHG,Consumer Discretionary,sic
+IHRT,Communication Services,sic
+IHS,Communication Services,sic
+IIF,unknown,none
+III,Industrials,sic
+IIIN,Materials,sic
+IIIV,Information Technology,sic
+IIM,unknown,none
+IIPR,Real Estate,sic
+ILMN,Health Care,gics
+ILPT,Real Estate,sic
+IMAX,unknown,sic
+IMCR,Health Care,sic
+IMKTA,Consumer Staples,sic
+IMMR,Information Technology,sic
+IMMX,Health Care,sic
+IMNM,Health Care,sic
+IMNN,Health Care,sic
+IMO,Energy,sic
+IMOS,Information Technology,sic
+IMPP,Industrials,sic
+IMRX,Health Care,sic
+IMSR,Industrials,sic
+IMTX,Health Care,sic
+IMUX,Health Care,sic
+IMVT,Health Care,sic
+IMXI,Industrials,sic
+INBK,Financials,sic
+INBX,Health Care,sic
+INCY,Health Care,gics
+INDB,Financials,sic
+INDI,Information Technology,sic
+INDO,Energy,sic
+INFY,Information Technology,sic
+ING,Financials,sic
+INGM,Industrials,sic
+INGN,Health Care,sic
+INGR,Consumer Staples,sic
+INMB,Health Care,sic
+INMD,Health Care,sic
+INN,Real Estate,sic
+INO,Health Care,sic
+INOD,Information Technology,sic
+INSG,Information Technology,sic
+INSM,Health Care,sic
+INSP,Health Care,sic
+INSW,Industrials,sic
+INTA,Information Technology,sic
+INTC,Information Technology,gics
+INTR,Financials,sic
+INTU,Information Technology,gics
+INVA,Health Care,sic
+INVE,Information Technology,sic
+INVH,Real Estate,gics
+INVX,Industrials,sic
+IONQ,Information Technology,sic
+IONS,Health Care,sic
+IOSP,Materials,sic
+IOT,Information Technology,sic
+IOVA,Health Care,sic
+IP,Materials,gics
+IPAR,Consumer Staples,sic
+IPGP,Information Technology,sic
+IPI,Materials,sic
+IPWR,Information Technology,sic
+IQ,unknown,sic
+IQI,unknown,none
+IQV,Health Care,gics
+IR,Industrials,gics
+IRD,Health Care,sic
+IRDM,Communication Services,sic
+IREN,Financials,sic
+IRLA,Health Care,sic
+IRM,Real Estate,gics
+IRMD,Health Care,sic
+IRON,Health Care,sic
+IRS,Real Estate,sic
+IRT,Real Estate,sic
+IRTC,Health Care,sic
+IRWD,Health Care,sic
+ISBA,Financials,sic
+ISRG,Health Care,gics
+IT,Information Technology,gics
+ITIC,Financials,sic
+ITP,Materials,sic
+ITRI,Information Technology,sic
+ITT,Industrials,sic
+ITW,Industrials,gics
+IVR,Real Estate,sic
+IVT,Real Estate,sic
+IVZ,Financials,gics
+IX,Financials,sic
+IZEA,Industrials,sic
+J,Industrials,gics
+JACK,Consumer Discretionary,sic
+JAKK,Consumer Discretionary,sic
+JANX,Health Care,sic
+JAZZ,Health Care,sic
+JBGS,Real Estate,sic
+JBHT,Industrials,gics
+JBI,Industrials,sic
+JBL,Information Technology,gics
+JBLU,Industrials,sic
+JBS,Consumer Staples,sic
+JBSS,Consumer Staples,sic
+JBTM,Industrials,sic
+JCE,unknown,none
+JCI,Industrials,gics
+JD,Consumer Discretionary,sic
+JEF,Financials,sic
+JELD,Materials,sic
+JFR,unknown,none
+JG,Information Technology,sic
+JGH,unknown,none
+JHX,Materials,sic
+JILL,Consumer Discretionary,sic
+JJSF,Consumer Staples,sic
+JKHY,Financials,gics
+JKS,Information Technology,sic
+JLL,Real Estate,sic
+JLS,unknown,none
+JNJ,Health Care,gics
+JOBY,Industrials,sic
+JOE,Real Estate,sic
+JOF,unknown,sic
+JOUT,Consumer Discretionary,sic
+JOYY,Information Technology,sic
+JPM,Financials,gics
+JQC,unknown,none
+JRI,unknown,none
+JRS,unknown,none
+JRVR,Financials,sic
+JVA,Consumer Staples,sic
+JXN,Financials,sic
+JYNT,Financials,sic
+KAI,Industrials,sic
+KALU,Materials,sic
+KB,Financials,sic
+KBDC,unknown,none
+KBH,Industrials,sic
+KBR,Industrials,sic
+KC,Information Technology,sic
+KD,Information Technology,sic
+KDP,Consumer Staples,gics
+KE,Information Technology,sic
+KEEL,Financials,sic
+KELYA,Industrials,sic
+KEP,Utilities,sic
+KEX,Industrials,sic
+KEY,Financials,gics
+KEYS,Information Technology,gics
+KF,unknown,none
+KFRC,Industrials,sic
+KFY,Industrials,sic
+KG,Financials,sic
+KGC,Materials,sic
+KGS,Utilities,sic
+KHC,Consumer Staples,gics
+KIDS,Health Care,sic
+KIM,Real Estate,gics
+KIO,unknown,none
+KKR,Financials,gics
+KLAC,Information Technology,gics
+KLAR,Financials,sic
+KLIC,Information Technology,sic
+KLXE,Energy,sic
+KMB,Consumer Staples,gics
+KMI,Energy,gics
+KMPR,Financials,sic
+KMT,Industrials,sic
+KMX,Consumer Discretionary,sic
+KN,Industrials,sic
+KNDI,Consumer Discretionary,sic
+KNF,Materials,sic
+KNOP,Industrials,sic
+KNSA,Health Care,sic
+KNSL,Financials,sic
+KNTK,Utilities,sic
+KNX,Industrials,sic
+KO,Consumer Staples,gics
+KOD,Health Care,sic
+KODK,unknown,sic
+KOP,Materials,sic
+KOPN,Information Technology,sic
+KOS,Energy,sic
+KOSS,Industrials,sic
+KPLT,Industrials,sic
+KR,Consumer Staples,gics
+KRC,Real Estate,sic
+KREF,Real Estate,sic
+KRG,Real Estate,sic
+KRMD,Health Care,sic
+KRMN,Industrials,sic
+KRNT,Industrials,sic
+KRNY,Financials,sic
+KRO,Materials,sic
+KROS,Health Care,sic
+KRP,Energy,sic
+KRRO,Health Care,sic
+KRUS,Consumer Discretionary,sic
+KRYS,Health Care,sic
+KSPI,Industrials,sic
+KSS,Consumer Discretionary,sic
+KT,Communication Services,sic
+KTB,Consumer Discretionary,sic
+KTCC,Information Technology,sic
+KTOS,Industrials,sic
+KULR,Information Technology,sic
+KURA,Health Care,sic
+KUST,Consumer Discretionary,sic
+KVHI,Communication Services,sic
+KVYO,Information Technology,sic
+KWR,Energy,sic
+KXIN,Consumer Discretionary,sic
+KYMR,Health Care,sic
+KYN,unknown,none
+KZIA,Health Care,sic
+L,Financials,gics
+LAC,Materials,sic
+LAD,Consumer Discretionary,sic
+LADR,Real Estate,sic
+LAES,Information Technology,sic
+LAKE,Health Care,sic
+LAMR,Real Estate,sic
+LAND,Real Estate,sic
+LAR,Materials,sic
+LASR,Information Technology,sic
+LAUR,unknown,sic
+LAW,Information Technology,sic
+LAZ,Financials,sic
+LB,Financials,sic
+LBRT,Energy,sic
+LBTYA,Communication Services,sic
+LBTYK,Communication Services,sic
+LCID,Consumer Discretionary,sic
+LCII,Consumer Discretionary,sic
+LCTX,Health Care,sic
+LCUT,Industrials,sic
+LDI,Financials,sic
+LDOS,Industrials,gics
+LE,Consumer Discretionary,sic
+LEA,Consumer Discretionary,sic
+LECO,Industrials,sic
+LEDS,Information Technology,sic
+LEE,Communication Services,sic
+LEGN,Health Care,sic
+LEN,Consumer Discretionary,gics
+LEN-B,Industrials,sic
+LENZ,Health Care,sic
+LEO,unknown,sic
+LEU,Materials,sic
+LEVI,Consumer Discretionary,sic
+LFCR,Health Care,sic
+LFMD,Health Care,sic
+LFST,Health Care,sic
+LFT,Real Estate,sic
+LFUS,Industrials,sic
+LFVN,Health Care,sic
+LFWD,Health Care,sic
+LGHL,Financials,sic
+LGIH,Industrials,sic
+LGN,Industrials,sic
+LGND,Health Care,sic
+LGVN,Health Care,sic
+LH,Health Care,gics
+LHX,Industrials,gics
+LI,Consumer Discretionary,sic
+LIDR,Consumer Discretionary,sic
+LIF,Information Technology,sic
+LII,Industrials,gics
+LILA,Communication Services,sic
+LILAK,Communication Services,sic
+LIN,Materials,gics
+LINC,unknown,sic
+LIND,Industrials,sic
+LINE,Real Estate,sic
+LION,Communication Services,sic
+LITE,Information Technology,gics
+LITS,Financials,sic
+LIVE,Consumer Discretionary,sic
+LIVN,Health Care,sic
+LKFN,Financials,sic
+LKFT,Health Care,sic
+LKQ,Industrials,sic
+LLY,Health Care,gics
+LLYVA,Consumer Discretionary,sic
+LLYVK,Consumer Discretionary,sic
+LMAT,Health Care,sic
+LMB,Industrials,sic
+LMND,Financials,sic
+LMNR,Consumer Staples,sic
+LMT,Industrials,gics
+LNC,Financials,sic
+LNG,Utilities,sic
+LNN,Industrials,sic
+LNT,Utilities,gics
+LNTH,Health Care,sic
+LOAR,Industrials,sic
+LOB,Financials,sic
+LOCO,Consumer Discretionary,sic
+LODE,Materials,sic
+LOGI,Information Technology,sic
+LOMA,Materials,sic
+LOPE,unknown,sic
+LOVE,Consumer Discretionary,sic
+LOW,Consumer Discretionary,gics
+LPCN,Health Care,sic
+LPG,Industrials,sic
+LPL,Information Technology,sic
+LPLA,Financials,sic
+LPTH,Information Technology,sic
+LPX,Materials,sic
+LQDA,Health Care,sic
+LQDT,Industrials,sic
+LRCX,Information Technology,gics
+LRMR,Health Care,sic
+LRN,unknown,sic
+LSAK,Financials,sic
+LSCC,Information Technology,sic
+LSPD,Information Technology,sic
+LSTA,Health Care,sic
+LSTR,Industrials,sic
+LTBR,Materials,sic
+LTC,Real Estate,sic
+LTH,Consumer Discretionary,sic
+LTM,Industrials,sic
+LTRX,Information Technology,sic
+LU,Financials,sic
+LUCK,Consumer Discretionary,sic
+LULU,Consumer Discretionary,gics
+LUMN,Communication Services,sic
+LUNG,Health Care,sic
+LUNR,unknown,sic
+LUV,Industrials,gics
+LVS,Consumer Discretionary,gics
+LW,Consumer Staples,sic
+LWAY,Consumer Staples,sic
+LWLG,Consumer Discretionary,sic
+LXRX,Health Care,sic
+LXU,Materials,sic
+LYB,Materials,gics
+LYEL,Health Care,sic
+LYFT,Industrials,sic
+LYG,Financials,sic
+LYTS,Industrials,sic
+LYV,Communication Services,gics
+LZ,Information Technology,sic
+LZB,Consumer Discretionary,sic
+M,Consumer Discretionary,sic
+MA,Financials,gics
+MAA,Real Estate,gics
+MAC,Real Estate,sic
+MAGN,Materials,sic
+MAIN,unknown,none
+MAN,Industrials,sic
+MANH,Information Technology,sic
+MANU,Consumer Discretionary,sic
+MAR,Consumer Discretionary,gics
+MARA,Financials,sic
+MAS,Industrials,gics
+MASS,Information Technology,sic
+MAT,Consumer Discretionary,sic
+MATV,Materials,sic
+MATW,Materials,sic
+MATX,Industrials,sic
+MAX,Industrials,sic
+MAZE,Health Care,sic
+MBAI,Information Technology,sic
+MBC,Consumer Discretionary,sic
+MBI,Financials,sic
+MBIN,Financials,sic
+MBLY,Information Technology,sic
+MBOT,Health Care,sic
+MBUU,Industrials,sic
+MBWM,Financials,sic
+MBX,Health Care,sic
+MC,Financials,sic
+MCB,Financials,sic
+MCD,Consumer Discretionary,gics
+MCFT,Industrials,sic
+MCHB,Financials,sic
+MCHP,Information Technology,gics
+MCHX,Information Technology,sic
+MCK,Health Care,gics
+MCN,unknown,none
+MCO,Financials,gics
+MCRB,Health Care,sic
+MCRI,Consumer Discretionary,sic
+MCS,unknown,sic
+MCY,Financials,sic
+MD,Health Care,sic
+MDB,Information Technology,sic
+MDGL,Health Care,sic
+MDLZ,Consumer Staples,gics
+MDT,Health Care,gics
+MDU,Utilities,sic
+MDXG,Health Care,sic
+MED,Consumer Staples,sic
+MEDP,Health Care,sic
+MEGI,unknown,none
+MEI,Information Technology,sic
+MELI,Industrials,sic
+MEOH,Materials,sic
+MESO,Health Care,sic
+MET,Financials,gics
+META,Communication Services,gics
+METC,Energy,sic
+MFA,Real Estate,sic
+MFC,Financials,sic
+MFG,Financials,sic
+MFIC,unknown,none
+MFIN,Financials,sic
+MFM,unknown,none
+MG,Industrials,sic
+MGA,Consumer Discretionary,sic
+MGEE,Utilities,sic
+MGF,unknown,none
+MGM,Consumer Discretionary,gics
+MGNI,Information Technology,sic
+MGNX,Health Care,sic
+MGRC,Industrials,sic
+MGTX,Health Care,sic
+MGY,Energy,sic
+MHD,unknown,none
+MHK,unknown,sic
+MHO,Industrials,sic
+MI,Financials,sic
+MIAX,Financials,sic
+MIDD,Industrials,sic
+MIN,unknown,none
+MIND,unknown,sic
+MIR,Information Technology,sic
+MIRM,Health Care,sic
+MITK,Information Technology,sic
+MITT,Real Estate,sic
+MIY,unknown,none
+MKC,Consumer Staples,gics
+MKL,Financials,sic
+MKSI,Information Technology,sic
+MKTX,Financials,sic
+MLAB,Information Technology,sic
+MLCI,Financials,sic
+MLCO,Consumer Discretionary,sic
+MLGO,Information Technology,sic
+MLI,Materials,sic
+MLKN,Consumer Discretionary,sic
+MLM,Materials,gics
+MLP,Real Estate,sic
+MLR,Consumer Discretionary,sic
+MLTX,Health Care,sic
+MLYS,Health Care,sic
+MMD,unknown,none
+MMI,Real Estate,sic
+MMLP,Energy,sic
+MMM,Industrials,gics
+MMS,Industrials,sic
+MMSI,Health Care,sic
+MMT,unknown,none
+MMU,unknown,none
+MMYT,Industrials,sic
+MNDY,Information Technology,sic
+MNKD,Health Care,sic
+MNOV,Health Care,sic
+MNPR,Health Care,sic
+MNRO,Consumer Discretionary,sic
+MNST,Consumer Staples,gics
+MNTK,Utilities,sic
+MNTS,Industrials,sic
+MO,Consumer Staples,gics
+MOD,Industrials,sic
+MOG-A,Industrials,sic
+MOH,Financials,sic
+MOMO,Information Technology,sic
+MORN,Financials,sic
+MOS,Materials,gics
+MOV,unknown,sic
+MP,Materials,sic
+MPAA,Consumer Discretionary,sic
+MPC,Energy,gics
+MPLX,Energy,sic
+MPT,Real Estate,sic
+MPWR,Information Technology,gics
+MQ,Information Technology,sic
+MQY,unknown,none
+MRAM,Information Technology,sic
+MRCY,Information Technology,sic
+MRK,Health Care,gics
+MRKR,Health Care,sic
+MRNA,Health Care,gics
+MRP,Real Estate,sic
+MRSH,Financials,gics
+MRTN,Industrials,sic
+MRVI,Health Care,sic
+MRVL,Information Technology,gics
+MRX,Financials,sic
+MS,Financials,gics
+MSA,Health Care,sic
+MSB,Financials,sic
+MSBI,Financials,sic
+MSCI,Financials,gics
+MSD,unknown,none
+MSDL,unknown,none
+MSEX,Utilities,sic
+MSFT,Information Technology,gics
+MSGE,Consumer Discretionary,sic
+MSGK,Consumer Discretionary,sic
+MSI,Information Technology,gics
+MSM,Industrials,sic
+MSN,Industrials,sic
+MSTR,Financials,sic
+MT,Materials,sic
+MTB,Financials,gics
+MTCH,Information Technology,sic
+MTD,Health Care,gics
+MTDR,Energy,sic
+MTEX,Health Care,sic
+MTG,Financials,sic
+MTH,Industrials,sic
+MTLS,Information Technology,sic
+MTN,Consumer Discretionary,sic
+MTRN,Industrials,sic
+MTRX,Industrials,sic
+MTSI,Information Technology,sic
+MTUS,Materials,sic
+MTW,Industrials,sic
+MTX,Materials,sic
+MTZ,Industrials,sic
+MU,Information Technology,gics
+MUA,unknown,none
+MUC,unknown,none
+MUFG,Financials,sic
+MUJ,unknown,none
+MUR,Energy,sic
+MUSA,Consumer Discretionary,sic
+MUX,Materials,sic
+MVIS,Information Technology,sic
+MWA,Industrials,sic
+MX,Information Technology,sic
+MXC,Energy,sic
+MXE,unknown,none
+MXF,unknown,none
+MXL,Information Technology,sic
+MYE,Consumer Discretionary,sic
+MYGN,Health Care,sic
+MYI,unknown,none
+MYN,unknown,none
+MYRG,Industrials,sic
+MZTI,Consumer Staples,sic
+NABL,Information Technology,sic
+NAC,unknown,none
+NAD,unknown,none
+NAGE,Health Care,sic
+NAK,Materials,sic
+NAMS,Health Care,sic
+NAN,unknown,none
+NAT,Industrials,sic
+NATL,Information Technology,sic
+NATR,Health Care,sic
+NAVI,Financials,sic
+NAVN,Information Technology,sic
+NB,Materials,sic
+NBB,unknown,none
+NBH,unknown,none
+NBHC,Financials,sic
+NBIS,Information Technology,sic
+NBIX,Health Care,sic
+NBP,Health Care,sic
+NBR,Energy,sic
+NBTB,Financials,sic
+NBXG,unknown,none
+NC,Energy,sic
+NCA,unknown,none
+NCDL,unknown,none
+NCLH,Consumer Discretionary,gics
+NCMI,Industrials,sic
+NCNO,Information Technology,sic
+NCTY,Financials,sic
+NCV,unknown,none
+NCZ,unknown,none
+NDAQ,Financials,gics
+NDLS,Consumer Discretionary,sic
+NDMO,unknown,none
+NDSN,Industrials,gics
+NE,Energy,sic
+NEA,unknown,none
+NEE,Utilities,gics
+NEGG,Consumer Discretionary,sic
+NEM,Materials,gics
+NEO,Industrials,sic
+NEOG,Health Care,sic
+NERV,Health Care,sic
+NESR,Energy,sic
+NET,Information Technology,sic
+NEU,Materials,sic
+NEWT,Financials,sic
+NEXT,Utilities,sic
+NFG,Utilities,sic
+NFJ,Financials,sic
+NFLX,Communication Services,gics
+NG,Materials,sic
+NGG,Utilities,sic
+NGL,Utilities,sic
+NGNE,Health Care,sic
+NGS,Energy,sic
+NGVC,Consumer Staples,sic
+NGVT,Materials,sic
+NHC,Health Care,sic
+NHI,Real Estate,sic
+NHS,unknown,none
+NHTC,unknown,sic
+NI,Utilities,gics
+NIC,Financials,sic
+NICE,Information Technology,sic
+NIE,unknown,none
+NIO,Consumer Discretionary,sic
+NIQ,Information Technology,sic
+NIU,Consumer Discretionary,sic
+NJR,Utilities,sic
+NKE,Consumer Discretionary,gics
+NKTR,Health Care,sic
+NKTX,Health Care,sic
+NKX,unknown,none
+NL,Materials,sic
+NLY,Real Estate,sic
+NMAI,unknown,none
+NMCO,unknown,none
+NMFC,unknown,none
+NMIH,Financials,sic
+NML,unknown,none
+NMM,Industrials,sic
+NMR,Financials,sic
+NMRK,Real Estate,sic
+NMZ,unknown,none
+NN,unknown,sic
+NNBR,Industrials,sic
+NNDM,Information Technology,sic
+NNE,Utilities,sic
+NNI,Financials,sic
+NNN,Real Estate,sic
+NNVC,Health Care,sic
+NOA,Energy,sic
+NOAH,Financials,sic
+NOC,Industrials,gics
+NOG,Energy,sic
+NOK,Information Technology,sic
+NOMD,Consumer Staples,sic
+NOV,Industrials,sic
+NOVT,Information Technology,sic
+NOW,Information Technology,gics
+NP,Financials,sic
+NPB,Financials,sic
+NPCE,Health Care,sic
+NPK,Industrials,sic
+NPKI,Industrials,sic
+NPO,Consumer Discretionary,sic
+NRC,Health Care,sic
+NRDS,Information Technology,sic
+NREF,Real Estate,sic
+NRG,Utilities,gics
+NRGV,Information Technology,sic
+NRIM,Financials,sic
+NRIX,Health Care,sic
+NRK,unknown,none
+NRO,unknown,none
+NRP,Energy,sic
+NRXP,Health Care,sic
+NSC,Industrials,gics
+NSIT,Consumer Discretionary,sic
+NSLR,unknown,none
+NSP,Industrials,sic
+NSSC,Information Technology,sic
+NTAP,Information Technology,gics
+NTB,Financials,sic
+NTCT,Information Technology,sic
+NTGR,Information Technology,sic
+NTLA,Health Care,sic
+NTNX,Information Technology,sic
+NTR,Materials,sic
+NTRA,Health Care,sic
+NTRP,Industrials,sic
+NTRS,Financials,gics
+NTSK,Information Technology,sic
+NTST,Real Estate,sic
+NTWK,Information Technology,sic
+NU,Financials,sic
+NUAI,Energy,sic
+NUE,Materials,gics
+NUS,Health Care,sic
+NUTX,Industrials,sic
+NUV,unknown,none
+NUVB,Health Care,sic
+NUW,unknown,none
+NVAX,Health Care,sic
+NVCR,Health Care,sic
+NVDA,Information Technology,gics
+NVEC,Information Technology,sic
+NVG,unknown,none
+NVGS,Industrials,sic
+NVMI,Information Technology,sic
+NVO,Health Care,sic
+NVR,Consumer Discretionary,gics
+NVRI,Industrials,sic
+NVS,Health Care,sic
+NVST,Health Care,sic
+NVT,Industrials,sic
+NVTS,Information Technology,sic
+NWBI,Financials,sic
+NWG,Financials,sic
+NWL,Consumer Discretionary,sic
+NWN,Utilities,sic
+NWPX,Materials,sic
+NWS,Communication Services,gics
+NWSA,Communication Services,gics
+NX,Materials,sic
+NXDT,Real Estate,sic
+NXE,Materials,sic
+NXG,unknown,none
+NXH,Consumer Discretionary,sic
+NXP,unknown,none
+NXPI,Information Technology,gics
+NXRT,Real Estate,sic
+NXST,Communication Services,sic
+NXT,Information Technology,sic
+NXTC,Health Care,sic
+NYT,Communication Services,sic
+NZF,unknown,none
+O,Real Estate,gics
+OBDC,unknown,none
+OBE,Energy,sic
+OC,Materials,sic
+OCFC,Financials,sic
+OCGN,Health Care,sic
+OCSL,unknown,none
+OCUL,Health Care,sic
+ODD,Consumer Staples,sic
+ODFL,Industrials,gics
+OEC,Materials,sic
+OESX,Industrials,sic
+OFG,Financials,sic
+OFIX,Health Care,sic
+OGE,Utilities,sic
+OGN,Health Care,sic
+OGS,Utilities,sic
+OHI,Real Estate,sic
+OI,Materials,sic
+OIA,unknown,none
+OII,Energy,sic
+OIS,Industrials,sic
+OKE,Energy,gics
+OKLO,Utilities,sic
+OKTA,Information Technology,gics
+OLED,Information Technology,sic
+OLLI,Consumer Discretionary,sic
+OLMA,Health Care,sic
+OLN,Materials,sic
+OLOX,Industrials,sic
+OLP,Real Estate,sic
+OM,Health Care,sic
+OMAB,Industrials,sic
+OMC,Communication Services,gics
+OMCL,Information Technology,sic
+OMDA,Health Care,sic
+OMER,Health Care,sic
+OMEX,Industrials,sic
+OMF,Financials,sic
+ON,Information Technology,gics
+ONB,Financials,sic
+ONC,Health Care,sic
+ONDS,Information Technology,sic
+ONIT,Financials,sic
+ONON,Consumer Discretionary,sic
+ONT,Industrials,sic
+ONTO,Information Technology,sic
+OOMA,Information Technology,sic
+OPCH,Health Care,sic
+OPEN,Real Estate,sic
+OPFI,Financials,sic
+OPK,Health Care,sic
+OPLN,Consumer Discretionary,sic
+OPRA,Information Technology,sic
+OPRX,Industrials,sic
+OPTU,Communication Services,sic
+OPY,Financials,sic
+OR,Materials,sic
+ORA,Utilities,sic
+ORBS,Financials,sic
+ORC,Real Estate,sic
+ORCL,Information Technology,gics
+ORGO,Health Care,sic
+ORI,Financials,sic
+ORIC,Health Care,sic
+ORIO,Financials,sic
+ORKA,Health Care,sic
+ORLY,Consumer Discretionary,gics
+ORMP,Health Care,sic
+ORN,Industrials,sic
+ORRF,Financials,sic
+OSBC,Financials,sic
+OSCR,Financials,sic
+OSG,Financials,sic
+OSIS,Information Technology,sic
+OSK,Consumer Discretionary,sic
+OSPN,Information Technology,sic
+OSS,Information Technology,sic
+OSUR,Health Care,sic
+OSW,Consumer Discretionary,sic
+OTEX,Information Technology,sic
+OTF,unknown,none
+OTIS,Industrials,gics
+OTLY,Consumer Staples,sic
+OTTR,Utilities,sic
+OUST,Industrials,sic
+OUT,Real Estate,sic
+OVID,Health Care,sic
+OVV,Energy,sic
+OWL,Financials,sic
+OXLC,unknown,none
+OXM,Consumer Discretionary,sic
+OXSQ,unknown,none
+OXY,Energy,gics
+OZK,unknown,none
+P,Information Technology,gics
+PAA,Energy,sic
+PAAS,Materials,sic
+PAC,Industrials,sic
+PACB,Information Technology,sic
+PACK,Materials,sic
+PACS,Health Care,sic
+PAG,Consumer Discretionary,sic
+PAGP,Energy,sic
+PAGS,Information Technology,sic
+PAHC,Health Care,sic
+PAL,Industrials,sic
+PALI,Health Care,sic
+PAM,Utilities,sic
+PAMT,Industrials,sic
+PANL,Industrials,sic
+PANW,Information Technology,gics
+PAR,Information Technology,sic
+PARR,Energy,sic
+PATH,Information Technology,sic
+PATK,Consumer Discretionary,sic
+PAVM,Health Care,sic
+PAX,Financials,sic
+PAXS,unknown,none
+PAY,Industrials,sic
+PAYC,Information Technology,sic
+PAYO,Industrials,sic
+PAYS,Industrials,sic
+PAYX,Industrials,gics
+PB,Financials,sic
+PBA,Energy,sic
+PBAM,Financials,sic
+PBF,Energy,sic
+PBH,Health Care,sic
+PBI,Information Technology,sic
+PBR,Energy,sic
+PBT,Financials,sic
+PBYI,Health Care,sic
+PCAR,Industrials,gics
+PCB,Financials,sic
+PCG,Utilities,gics
+PCN,unknown,none
+PCOR,Information Technology,sic
+PCQ,unknown,none
+PCT,Materials,sic
+PCTY,Information Technology,sic
+PCVX,Health Care,sic
+PD,Information Technology,sic
+PDD,Industrials,sic
+PDEX,Health Care,sic
+PDFS,Information Technology,sic
+PDI,unknown,none
+PDLB,Financials,sic
+PDM,Real Estate,sic
+PDO,unknown,none
+PDS,Energy,sic
+PDT,unknown,sic
+PDX,unknown,none
+PDYN,Information Technology,sic
+PEB,Real Estate,sic
+PEBK,Financials,sic
+PEBO,Financials,sic
+PECO,Real Estate,sic
+PEG,Utilities,gics
+PEGA,Information Technology,sic
+PEN,Health Care,sic
+PENG,Information Technology,sic
+PENN,Consumer Discretionary,sic
+PEO,unknown,none
+PEP,Consumer Staples,gics
+PEPG,Health Care,sic
+PERI,Information Technology,sic
+PESI,Utilities,sic
+PETS,Consumer Staples,sic
+PEW,Consumer Discretionary,sic
+PFE,Health Care,gics
+PFG,Financials,gics
+PFGC,Consumer Staples,sic
+PFIS,Financials,sic
+PFL,unknown,none
+PFLT,unknown,none
+PFN,unknown,none
+PFS,Financials,sic
+PFSI,Financials,sic
+PFX,unknown,none
+PG,Consumer Staples,gics
+PGC,Financials,sic
+PGEN,Health Care,sic
+PGNY,Health Care,sic
+PGP,unknown,none
+PGR,Financials,gics
+PGY,Financials,sic
+PH,Industrials,gics
+PHAT,Health Care,sic
+PHG,Health Care,sic
+PHI,Communication Services,sic
+PHIN,Consumer Discretionary,sic
+PHK,unknown,none
+PHM,Consumer Discretionary,gics
+PHR,Industrials,sic
+PHUN,Information Technology,sic
+PHVS,Health Care,sic
+PI,Information Technology,sic
+PII,Industrials,sic
+PIM,unknown,none
+PINE,Real Estate,sic
+PINS,Information Technology,sic
+PIPR,Financials,sic
+PJT,Financials,sic
+PK,Consumer Discretionary,sic
+PKBK,Financials,sic
+PKE,Industrials,sic
+PKG,Materials,gics
+PKOH,Industrials,sic
+PKX,Materials,sic
+PL,Information Technology,sic
+PLAB,Information Technology,sic
+PLAY,Consumer Discretionary,sic
+PLBC,Financials,sic
+PLBY,Consumer Discretionary,sic
+PLD,Real Estate,gics
+PLG,Materials,sic
+PLGO,Financials,sic
+PLMR,Financials,sic
+PLNT,Consumer Discretionary,sic
+PLOW,Industrials,sic
+PLPC,Industrials,sic
+PLRX,Health Care,sic
+PLSE,Health Care,sic
+PLTK,Information Technology,sic
+PLTR,Information Technology,gics
+PLUG,Industrials,sic
+PLUS,Industrials,sic
+PLX,Health Care,sic
+PLXS,Information Technology,sic
+PM,Consumer Staples,gics
+PML,unknown,none
+PMM,unknown,sic
+PMO,unknown,sic
+PMT,Real Estate,sic
+PMTS,Communication Services,sic
+PMVP,Health Care,sic
+PNC,Financials,gics
+PNFP,Financials,sic
+PNNT,unknown,none
+PNR,Industrials,gics
+PNRG,Energy,sic
+PNTG,Health Care,sic
+PNW,Utilities,gics
+PODD,Health Care,gics
+POET,Information Technology,sic
+POLA,Information Technology,sic
+PONY,Information Technology,sic
+POOL,Industrials,sic
+POR,Utilities,sic
+POST,Consumer Staples,sic
+POWI,Information Technology,sic
+POWL,Industrials,sic
+POWW,Industrials,sic
+PPBT,Health Care,sic
+PPC,Consumer Staples,sic
+PPG,Materials,gics
+PPIH,Industrials,sic
+PPL,Utilities,gics
+PPLI,Information Technology,sic
+PPSI,Information Technology,sic
+PPT,unknown,none
+PPTA,Materials,sic
+PR,Energy,sic
+PRAA,Financials,sic
+PRAX,Health Care,sic
+PRCH,Financials,sic
+PRCT,Health Care,sic
+PRDO,unknown,sic
+PRE,Health Care,sic
+PRG,Industrials,sic
+PRGO,Health Care,sic
+PRGS,Information Technology,sic
+PRI,Financials,sic
+PRIM,Industrials,sic
+PRK,Financials,sic
+PRKS,Consumer Discretionary,sic
+PRLB,Industrials,sic
+PRLD,Health Care,sic
+PRM,Materials,sic
+PRMB,Consumer Staples,sic
+PRME,Health Care,sic
+PROV,Financials,sic
+PRPO,Information Technology,sic
+PRQR,Health Care,sic
+PRSU,Consumer Discretionary,sic
+PRTA,Health Care,sic
+PRTH,Industrials,sic
+PRTS,Consumer Discretionary,sic
+PRU,Financials,gics
+PRVA,Health Care,sic
+PSA,Real Estate,gics
+PSEC,unknown,none
+PSFE,Industrials,sic
+PSHG,Industrials,sic
+PSIG,Industrials,sic
+PSIX,Industrials,sic
+PSMT,Consumer Discretionary,sic
+PSN,Information Technology,sic
+PSNL,Health Care,sic
+PSNY,Consumer Discretionary,sic
+PSO,Communication Services,sic
+PSTL,Real Estate,sic
+PSX,Energy,gics
+PTC,Information Technology,gics
+PTCT,Health Care,sic
+PTEN,Energy,sic
+PTGX,Health Care,sic
+PTLO,Consumer Discretionary,sic
+PTN,Health Care,sic
+PTON,Consumer Discretionary,sic
+PTRN,Consumer Discretionary,sic
+PTY,unknown,none
+PUBM,Information Technology,sic
+PUK,Financials,sic
+PULM,Health Care,sic
+PUMP,Energy,sic
+PVH,Consumer Discretionary,sic
+PVLA,Health Care,sic
+PWP,Financials,sic
+PWR,Industrials,gics
+PXED,unknown,sic
+PXLW,Communication Services,sic
+PYPL,Financials,gics
+PZZA,Consumer Discretionary,sic
+Q,Information Technology,gics
+QBTS,Information Technology,sic
+QCOM,Information Technology,gics
+QCRH,Financials,sic
+QDEL,Health Care,sic
+QFIN,Financials,sic
+QGEN,Health Care,sic
+QLYS,Information Technology,sic
+QMCO,Information Technology,sic
+QNBC,Financials,sic
+QNST,Industrials,sic
+QQQX,unknown,none
+QS,Information Technology,sic
+QSI,Information Technology,sic
+QSR,Consumer Discretionary,sic
+QTRX,Information Technology,sic
+QTTB,Health Care,sic
+QTWO,Information Technology,sic
+QUAD,Communication Services,sic
+QUBT,Information Technology,sic
+QUIK,Information Technology,sic
+QUIT,Health Care,sic
+QURE,Health Care,sic
+QXO,Industrials,sic
+R,Consumer Discretionary,sic
+RA,unknown,none
+RACE,Consumer Discretionary,sic
+RAIL,Industrials,sic
+RAL,Information Technology,sic
+RAPP,Health Care,sic
+RARE,Health Care,sic
+RAVE,Consumer Staples,sic
+RBA,Industrials,sic
+RBB,Financials,sic
+RBBN,Information Technology,sic
+RBC,Industrials,sic
+RBCAA,Financials,sic
+RBKB,Financials,sic
+RBLX,Information Technology,sic
+RBRK,Information Technology,sic
+RC,Real Estate,sic
+RCAT,Information Technology,sic
+RCBC,unknown,none
+RCEL,Health Care,sic
+RCI,Communication Services,sic
+RCKT,Health Care,sic
+RCKY,Consumer Discretionary,sic
+RCL,Consumer Discretionary,gics
+RCMT,Industrials,sic
+RCON,Energy,sic
+RCS,unknown,none
+RCUS,Health Care,sic
+RDCM,Information Technology,sic
+RDDT,Communication Services,gics
+RDN,Financials,sic
+RDNT,Health Care,sic
+RDNW,Information Technology,sic
+RDVT,Information Technology,sic
+RDW,Industrials,sic
+RDWR,Industrials,sic
+RDY,Health Care,sic
+REAL,Consumer Discretionary,sic
+REAX,Real Estate,sic
+REED,Consumer Staples,sic
+REFI,Real Estate,sic
+REG,Real Estate,gics
+REGN,Health Care,gics
+REI,Energy,sic
+RELL,Industrials,sic
+RELX,Industrials,sic
+RELY,Industrials,sic
+REPL,Health Care,sic
+REPX,Energy,sic
+RERE,Consumer Discretionary,sic
+RES,Energy,sic
+REX,Materials,sic
+REXR,Real Estate,sic
+REYN,Materials,sic
+REZI,Industrials,sic
+RF,Financials,gics
+RFI,unknown,none
+RFIL,Information Technology,sic
+RFL,Health Care,sic
+RFMZ,unknown,none
+RGA,Financials,sic
+RGC,Health Care,sic
+RGEN,Health Care,sic
+RGLD,Financials,sic
+RGNX,Health Care,sic
+RGP,Industrials,sic
+RGR,Industrials,sic
+RGS,unknown,sic
+RGTI,Information Technology,sic
+RH,Consumer Discretionary,sic
+RHI,Industrials,sic
+RHLD,Financials,sic
+RHP,Real Estate,sic
+RICK,Consumer Discretionary,sic
+RIG,Energy,sic
+RIGL,Health Care,sic
+RILY,Financials,sic
+RIO,Materials,sic
+RIOT,Financials,sic
+RITM,Real Estate,sic
+RIV,unknown,none
+RIVN,Consumer Discretionary,sic
+RJET,Industrials,sic
+RJF,Financials,gics
+RKLB,Industrials,sic
+RKT,Financials,sic
+RL,Consumer Discretionary,gics
+RLAY,Health Care,sic
+RLGT,Industrials,sic
+RLI,Financials,sic
+RLJ,Real Estate,sic
+RLMD,Health Care,sic
+RM,Financials,sic
+RMBS,Information Technology,sic
+RMCF,Consumer Staples,sic
+RMD,Health Care,gics
+RMNI,Industrials,sic
+RMR,Industrials,sic
+RMT,unknown,none
+RMTI,Health Care,sic
+RNAC,Health Care,sic
+RNG,Information Technology,sic
+RNGR,Energy,sic
+RNR,Financials,sic
+RNST,Financials,sic
+RNW,Utilities,sic
+ROCK,Materials,sic
+ROG,Materials,sic
+ROIV,Health Care,sic
+ROK,Industrials,gics
+ROL,Industrials,gics
+ROOT,Financials,sic
+ROP,Information Technology,gics
+ROST,Consumer Discretionary,gics
+RPAY,Industrials,sic
+RPC,Financials,sic
+RPD,Information Technology,sic
+RPM,Materials,sic
+RPRX,Health Care,sic
+RPT,Real Estate,sic
+RQI,unknown,none
+RR,Industrials,sic
+RRBI,Financials,sic
+RRC,Energy,sic
+RRGB,Consumer Discretionary,sic
+RRR,Consumer Discretionary,sic
+RRX,Industrials,sic
+RS,Industrials,sic
+RSG,Industrials,gics
+RSI,Consumer Discretionary,sic
+RSKD,Industrials,sic
+RTB,Industrials,sic
+RTO,Industrials,sic
+RTX,Industrials,gics
+RUM,Information Technology,sic
+RUN,Industrials,sic
+RUSHA,Consumer Discretionary,sic
+RUSHB,Consumer Discretionary,sic
+RVLV,Consumer Discretionary,sic
+RVMD,Health Care,sic
+RVP,Health Care,sic
+RVT,unknown,none
+RVTY,Health Care,gics
+RWAY,unknown,none
+RWT,Real Estate,sic
+RXO,Industrials,sic
+RXRX,Health Care,sic
+RXST,Health Care,sic
+RXT,Information Technology,sic
+RY,Financials,sic
+RYAM,Materials,sic
+RYAN,Financials,sic
+RYN,Real Estate,sic
+RYTM,Health Care,sic
+RYZ,Industrials,sic
+RZLT,Health Care,sic
+RZLV,Information Technology,sic
+S,Information Technology,sic
+SA,Materials,sic
+SABA,unknown,none
+SABR,Information Technology,sic
+SABS,Health Care,sic
+SAFE,Real Estate,sic
+SAFT,Financials,sic
+SAH,Consumer Discretionary,sic
+SAIA,Industrials,sic
+SAIC,Information Technology,sic
+SAIL,Information Technology,sic
+SAM,Consumer Staples,sic
+SAN,Financials,sic
+SANA,Health Care,sic
+SANM,Information Technology,sic
+SAP,Information Technology,sic
+SAR,unknown,none
+SARO,Industrials,sic
+SATL,Information Technology,sic
+SB,Industrials,sic
+SBAC,Real Estate,gics
+SBCF,Financials,sic
+SBET,Financials,sic
+SBGI,Communication Services,sic
+SBH,Consumer Discretionary,sic
+SBLK,Industrials,sic
+SBR,Financials,sic
+SBRA,Real Estate,sic
+SBS,Utilities,sic
+SBSI,Financials,sic
+SBSW,Materials,sic
+SBUX,Consumer Discretionary,gics
+SCCO,Materials,sic
+SCD,unknown,none
+SCHL,Communication Services,sic
+SCHW,Financials,gics
+SCI,unknown,sic
+SCL,Consumer Staples,sic
+SCM,unknown,none
+SCNI,Health Care,sic
+SCOR,Industrials,sic
+SCSC,Industrials,sic
+SCYX,Health Care,sic
+SCZM,Materials,sic
+SD,Energy,sic
+SDGR,Health Care,sic
+SDHY,unknown,none
+SDRL,Energy,sic
+SEAT,Consumer Discretionary,sic
+SEB,unknown,sic
+SEDG,Information Technology,sic
+SEER,Information Technology,sic
+SEG,Consumer Discretionary,sic
+SEI,Industrials,sic
+SEIC,Financials,sic
+SENEA,Consumer Staples,sic
+SENS,Information Technology,sic
+SEPN,Health Care,sic
+SERV,Industrials,sic
+SES,Information Technology,sic
+SEVN,Real Estate,sic
+SEZL,Industrials,sic
+SF,Financials,sic
+SFBS,Financials,sic
+SFD,Consumer Staples,sic
+SFIX,Consumer Discretionary,sic
+SFL,Industrials,sic
+SFM,Consumer Staples,sic
+SFNC,Financials,sic
+SFST,Financials,sic
+SG,Consumer Discretionary,sic
+SGHC,Consumer Discretionary,sic
+SGHT,Health Care,sic
+SGI,Consumer Discretionary,sic
+SGML,Materials,sic
+SGMT,Health Care,sic
+SGRY,Health Care,sic
+SGU,Consumer Discretionary,sic
+SHAK,Consumer Discretionary,sic
+SHBI,Financials,sic
+SHC,Health Care,sic
+SHEL,Energy,sic
+SHEN,Communication Services,sic
+SHG,Financials,sic
+SHIP,Industrials,sic
+SHLS,Information Technology,sic
+SHO,Consumer Discretionary,sic
+SHOE,Consumer Discretionary,sic
+SHOO,Consumer Discretionary,sic
+SHOP,Information Technology,sic
+SHW,Materials,gics
+SI,Health Care,sic
+SIBN,Health Care,sic
+SID,Materials,sic
+SIDU,Communication Services,sic
+SIF,Industrials,sic
+SIFY,Information Technology,sic
+SIG,Consumer Discretionary,sic
+SIGA,Health Care,sic
+SIGI,Financials,sic
+SII,Financials,sic
+SILC,Information Technology,sic
+SIM,Materials,sic
+SINT,Health Care,sic
+SION,Health Care,sic
+SIRI,Communication Services,sic
+SITC,Real Estate,sic
+SITE,Industrials,sic
+SITM,Information Technology,sic
+SJM,Consumer Staples,gics
+SJT,Financials,sic
+SKE,Materials,sic
+SKIL,Information Technology,sic
+SKM,Communication Services,sic
+SKT,Real Estate,sic
+SKWD,Financials,sic
+SKY,Materials,sic
+SKYD,Communication Services,gics
+SKYH,Real Estate,sic
+SKYW,Industrials,sic
+SLAB,Information Technology,sic
+SLB,Energy,gics
+SLDB,Health Care,sic
+SLDE,Financials,sic
+SLDP,Information Technology,sic
+SLE,Information Technology,sic
+SLF,Financials,sic
+SLG,Real Estate,sic
+SLGL,Health Care,sic
+SLGN,Industrials,sic
+SLI,Materials,sic
+SLM,Financials,sic
+SLN,Health Care,sic
+SLNH,Financials,sic
+SLQT,Financials,sic
+SLRC,unknown,none
+SLS,Health Care,sic
+SLSR,Materials,sic
+SLVM,Materials,sic
+SM,Energy,sic
+SMA,Real Estate,sic
+SMBC,Financials,sic
+SMBK,Financials,sic
+SMC,Utilities,sic
+SMCI,Information Technology,gics
+SMFG,Financials,sic
+SMG,Materials,sic
+SMMT,Health Care,sic
+SMP,Consumer Discretionary,sic
+SMPL,Consumer Staples,sic
+SMR,Industrials,sic
+SMSI,Information Technology,sic
+SMTC,Information Technology,sic
+SMTI,Health Care,sic
+SMWB,Information Technology,sic
+SMX,Industrials,sic
+SN,Consumer Discretionary,sic
+SNA,Industrials,gics
+SNAP,Information Technology,sic
+SND,Materials,sic
+SNDA,Health Care,sic
+SNDK,Information Technology,gics
+SNDL,Health Care,sic
+SNDR,Industrials,sic
+SNDX,Health Care,sic
+SNEX,Financials,sic
+SNFCA,Financials,sic
+SNN,Health Care,sic
+SNOA,Health Care,sic
+SNOW,Information Technology,sic
+SNPS,Information Technology,gics
+SNT,Information Technology,sic
+SNX,Industrials,sic
+SNY,Health Care,sic
+SO,Utilities,gics
+SOBO,Energy,sic
+SOC,Energy,sic
+SOFI,Financials,sic
+SOGP,Information Technology,sic
+SOHU,Information Technology,sic
+SOLS,Materials,sic
+SOLV,Health Care,gics
+SON,Materials,sic
+SONO,Industrials,sic
+SONY,Industrials,sic
+SOPH,Information Technology,sic
+SOR,unknown,none
+SOUN,Information Technology,sic
+SPB,Information Technology,sic
+SPCB,Information Technology,sic
+SPCE,Industrials,sic
+SPFI,Financials,sic
+SPG,Real Estate,gics
+SPGI,Financials,gics
+SPH,Consumer Discretionary,sic
+SPHR,Consumer Discretionary,sic
+SPIR,Communication Services,sic
+SPNT,Financials,sic
+SPOK,Communication Services,sic
+SPOT,Communication Services,sic
+SPRB,Health Care,sic
+SPRU,Utilities,sic
+SPRY,Health Care,sic
+SPSC,Information Technology,sic
+SPT,Information Technology,sic
+SPWH,Consumer Discretionary,sic
+SPXC,Industrials,sic
+SPXX,unknown,none
+SQM,Materials,sic
+SQNS,Information Technology,sic
+SR,Utilities,sic
+SRAD,Information Technology,sic
+SRCE,Financials,sic
+SRE,Utilities,gics
+SRFM,Industrials,sic
+SRG,Real Estate,sic
+SRI,Consumer Discretionary,sic
+SRL,Financials,sic
+SRPT,Health Care,sic
+SRRK,Health Care,sic
+SRTA,Industrials,sic
+SRV,unknown,none
+SRZN,Health Care,sic
+SSB,Financials,sic
+SSD,Industrials,sic
+SSL,Energy,sic
+SSNC,Information Technology,sic
+SSP,Communication Services,sic
+SSRM,Financials,sic
+SST,Information Technology,sic
+SSTK,Information Technology,sic
+SSYS,Information Technology,sic
+ST,Information Technology,sic
+STAA,Health Care,sic
+STAG,Real Estate,sic
+STBA,Financials,sic
+STC,Financials,sic
+STE,Health Care,gics
+STEM,Information Technology,sic
+STEP,Financials,sic
+STEW,unknown,none
+STFS,Industrials,sic
+STGW,Industrials,sic
+STK,unknown,none
+STLA,Consumer Discretionary,sic
+STLD,Materials,gics
+STLN,Health Care,sic
+STM,Information Technology,sic
+STN,Industrials,sic
+STNE,Information Technology,sic
+STNG,Industrials,sic
+STOK,Health Care,sic
+STRA,unknown,sic
+STRL,Industrials,sic
+STRO,Health Care,sic
+STRR,Industrials,sic
+STRT,Consumer Discretionary,sic
+STRZ,Communication Services,sic
+STT,Financials,gics
+STTK,Health Care,sic
+STUB,Consumer Discretionary,sic
+STVN,Health Care,sic
+STWD,Real Estate,sic
+STX,Information Technology,gics
+STXS,Health Care,sic
+STZ,Consumer Staples,gics
+SU,Energy,sic
+SUI,Real Estate,sic
+SUPN,Health Care,sic
+SUPV,Financials,sic
+SUPX,Industrials,sic
+SUZ,Materials,sic
+SVC,Real Estate,sic
+SVCO,Information Technology,sic
+SVIA,Financials,sic
+SVM,Materials,sic
+SVRA,Health Care,sic
+SVV,Consumer Discretionary,sic
+SW,Materials,gics
+SWBI,Industrials,sic
+SWIM,Consumer Discretionary,sic
+SWK,Industrials,gics
+SWKS,Information Technology,gics
+SWX,Utilities,sic
+SWZ,unknown,none
+SXC,Materials,sic
+SXI,Industrials,sic
+SXT,Materials,sic
+SY,Information Technology,sic
+SYBT,Financials,sic
+SYF,Financials,gics
+SYK,Health Care,gics
+SYM,Industrials,sic
+SYNA,Information Technology,sic
+SYPR,Information Technology,sic
+SYRE,Health Care,sic
+SYY,Consumer Staples,gics
+T,Communication Services,gics
+TAC,Utilities,sic
+TACT,Information Technology,sic
+TAK,Health Care,sic
+TAL,unknown,sic
+TALO,Energy,sic
+TANH,Materials,sic
+TAP,Consumer Staples,sic
+TARA,Health Care,sic
+TARS,Health Care,sic
+TASK,Information Technology,sic
+TATT,Industrials,sic
+TAYD,Industrials,sic
+TBBB,Consumer Staples,sic
+TBBK,Financials,sic
+TBCH,Information Technology,sic
+TBI,Industrials,sic
+TBN,Energy,sic
+TCBK,Financials,sic
+TCBX,Financials,sic
+TCMD,Health Care,sic
+TCOM,Industrials,sic
+TCPC,unknown,none
+TCRT,Health Care,sic
+TCX,Information Technology,sic
+TD,Financials,sic
+TDAY,Communication Services,sic
+TDC,Information Technology,sic
+TDF,unknown,none
+TDG,Industrials,gics
+TDOC,Health Care,sic
+TDS,Communication Services,sic
+TDUP,Consumer Discretionary,sic
+TDW,Industrials,sic
+TDY,Information Technology,gics
+TE,Information Technology,sic
+TEAM,Information Technology,sic
+TECH,Health Care,gics
+TECK,Materials,sic
+TECX,Health Care,sic
+TEI,unknown,none
+TEL,Information Technology,gics
+TEM,Information Technology,sic
+TEN,Industrials,sic
+TENB,Information Technology,sic
+TENX,Health Care,sic
+TEO,Communication Services,sic
+TER,Information Technology,gics
+TEVA,Health Care,sic
+TEX,Industrials,sic
+TFC,Financials,gics
+TFII,Industrials,sic
+TFIN,Financials,sic
+TFPM,Financials,sic
+TFSL,Financials,sic
+TFX,Health Care,sic
+TG,Materials,sic
+TGB,Materials,sic
+TGLS,Materials,sic
+TGS,Utilities,sic
+TGT,Consumer Staples,gics
+TGTX,Health Care,sic
+TH,Consumer Discretionary,sic
+THC,Health Care,sic
+THFF,Financials,sic
+THG,Financials,sic
+THM,Materials,sic
+THO,Consumer Discretionary,sic
+THQ,unknown,none
+THRM,Consumer Discretionary,sic
+THRY,Industrials,sic
+THW,unknown,none
+TIC,Industrials,sic
+TIGO,Communication Services,sic
+TIGR,Financials,sic
+TILE,unknown,sic
+TIMB,Communication Services,sic
+TIPT,Financials,sic
+TISI,unknown,sic
+TITN,Consumer Discretionary,sic
+TJX,Consumer Discretionary,gics
+TK,Industrials,sic
+TKC,Communication Services,sic
+TKNO,Health Care,sic
+TKO,Communication Services,gics
+TKR,Industrials,sic
+TLK,Communication Services,sic
+TLN,Utilities,sic
+TLPH,Health Care,sic
+TLRY,Health Care,sic
+TLS,Information Technology,sic
+TLX,Health Care,sic
+TLYS,Consumer Discretionary,sic
+TM,Consumer Discretionary,sic
+TMC,Materials,sic
+TMCI,Health Care,sic
+TMDX,Health Care,sic
+TMO,Health Care,gics
+TMP,Financials,sic
+TMQ,Materials,sic
+TMUS,Communication Services,gics
+TNC,Industrials,sic
+TNDM,Health Care,sic
+TNET,Industrials,sic
+TNGX,Health Care,sic
+TNK,Industrials,sic
+TNL,Consumer Discretionary,sic
+TNXP,Health Care,sic
+TOL,Industrials,sic
+TONX,Financials,sic
+TOON,Communication Services,sic
+TOP,Financials,sic
+TOPS,Industrials,sic
+TOST,Information Technology,sic
+TOUR,Industrials,sic
+TOVX,Health Care,sic
+TOWN,unknown,none
+TOYO,Information Technology,sic
+TPB,Consumer Staples,sic
+TPC,Industrials,sic
+TPG,Financials,sic
+TPL,Energy,gics
+TPR,Consumer Discretionary,gics
+TPVG,unknown,none
+TR,Consumer Staples,sic
+TRC,Real Estate,sic
+TRDA,Health Care,sic
+TREE,Financials,sic
+TREX,Materials,sic
+TRGP,Energy,gics
+TRI,Communication Services,sic
+TRIN,unknown,none
+TRIP,Information Technology,sic
+TRLV,Health Care,sic
+TRMB,Information Technology,gics
+TRMD,Industrials,sic
+TRMK,Financials,sic
+TRN,Industrials,sic
+TRNO,Real Estate,sic
+TRNS,Information Technology,sic
+TRON,Financials,sic
+TROO,Financials,sic
+TROW,Financials,gics
+TROX,Materials,sic
+TRP,Utilities,sic
+TRS,Industrials,sic
+TRST,Financials,sic
+TRT,Industrials,sic
+TRTX,Real Estate,sic
+TRU,Industrials,sic
+TRUP,Financials,sic
+TRV,Financials,gics
+TRVG,Information Technology,sic
+TRVI,Health Care,sic
+TRX,Materials,sic
+TS,Materials,sic
+TSAT,Communication Services,sic
+TSBK,Financials,sic
+TSCO,Consumer Discretionary,gics
+TSEM,Information Technology,sic
+TSHA,Health Care,sic
+TSI,unknown,none
+TSLA,Consumer Discretionary,gics
+TSLX,unknown,none
+TSM,Information Technology,sic
+TSN,Consumer Staples,gics
+TSSI,Industrials,sic
+TT,Industrials,gics
+TTAM,Materials,sic
+TTAN,Information Technology,sic
+TTC,Industrials,sic
+TTD,Information Technology,sic
+TTE,Energy,sic
+TTEC,Industrials,sic
+TTEK,Industrials,sic
+TTGT,Communication Services,sic
+TTI,Energy,sic
+TTMI,Information Technology,sic
+TTRX,Health Care,sic
+TTWO,Communication Services,gics
+TU,Communication Services,sic
+TULP,Consumer Staples,sic
+TUSK,Energy,sic
+TV,Communication Services,sic
+TVC,Utilities,sic
+TVE,Utilities,sic
+TVRD,Health Care,sic
+TVTX,Health Care,sic
+TW,Financials,sic
+TWAV,Information Technology,sic
+TWFG,Financials,sic
+TWI,Materials,sic
+TWIN,Industrials,sic
+TWLO,Information Technology,gics
+TWN,unknown,none
+TWST,Health Care,sic
+TX,Materials,sic
+TXG,Information Technology,sic
+TXMD,Health Care,sic
+TXN,Information Technology,gics
+TXNM,Utilities,sic
+TXO,Energy,sic
+TXR,Materials,sic
+TXRH,Consumer Discretionary,sic
+TXT,Industrials,gics
+TY,unknown,none
+TYG,unknown,none
+TYL,Information Technology,gics
+TYRA,Health Care,sic
+TZOO,Industrials,sic
+U,Information Technology,sic
+UA,Consumer Discretionary,sic
+UAA,Consumer Discretionary,sic
+UAL,Industrials,gics
+UAMY,Materials,sic
+UAN,Materials,sic
+UAVS,Industrials,sic
+UBER,Industrials,gics
+UBS,Financials,sic
+UBSI,Financials,sic
+UCB,Financials,sic
+UCTT,Information Technology,sic
+UDR,Real Estate,gics
+UE,Real Estate,sic
+UEC,Materials,sic
+UEIC,Industrials,sic
+UFCS,Financials,sic
+UFI,unknown,sic
+UFPI,Materials,sic
+UFPT,Health Care,sic
+UGI,Utilities,sic
+UGP,Utilities,sic
+UHAL,Consumer Discretionary,sic
+UHAL-B,Consumer Discretionary,sic
+UHS,Health Care,gics
+UHT,Real Estate,sic
+UI,Information Technology,sic
+UIS,Information Technology,sic
+UL,Consumer Staples,sic
+ULBI,Information Technology,sic
+ULCC,Industrials,sic
+ULH,Industrials,sic
+ULS,Industrials,sic
+ULTA,Consumer Discretionary,gics
+UMAC,Information Technology,sic
+UMBF,Financials,sic
+UMC,Information Technology,sic
+UMH,Real Estate,sic
+UNCY,Health Care,sic
+UNF,unknown,sic
+UNFI,Consumer Staples,sic
+UNH,Health Care,gics
+UNIT,Communication Services,sic
+UNM,Financials,sic
+UNP,Industrials,gics
+UNTY,Financials,sic
+UONE,Communication Services,sic
+UONEK,Communication Services,sic
+UP,Industrials,sic
+UPB,Health Care,sic
+UPBD,Industrials,sic
+UPS,Industrials,gics
+UPST,Financials,sic
+UPWK,Information Technology,sic
+URBN,Consumer Discretionary,sic
+URG,Materials,sic
+URGN,Health Care,sic
+URI,Industrials,gics
+UROY,Materials,sic
+USA,unknown,none
+USAR,Materials,sic
+USAS,Materials,sic
+USAU,Materials,sic
+USB,Financials,gics
+USCB,Financials,sic
+USFD,Consumer Staples,sic
+USLM,Materials,sic
+USNA,Health Care,sic
+USPH,Health Care,sic
+UTF,unknown,none
+UTG,unknown,none
+UTHR,Health Care,sic
+UTI,unknown,sic
+UTL,Utilities,sic
+UTMD,Health Care,sic
+UTSI,Information Technology,sic
+UUUU,Materials,sic
+UVE,Financials,sic
+UVSP,Financials,sic
+UVV,unknown,sic
+UWMC,Financials,sic
+UXIN,Industrials,sic
+V,Financials,gics
+VAC,Real Estate,sic
+VAL,Energy,sic
+VALE,Materials,sic
+VANI,Health Care,sic
+VC,Consumer Discretionary,sic
+VCEL,Health Care,sic
+VCTR,Financials,sic
+VCV,unknown,none
+VCYT,Health Care,sic
+VECO,Industrials,sic
+VEEV,Health Care,gics
+VEL,Financials,sic
+VELO,Industrials,sic
+VEON,Communication Services,sic
+VERA,Health Care,sic
+VERI,Information Technology,sic
+VERU,Health Care,sic
+VERX,Information Technology,sic
+VET,Energy,sic
+VFC,Consumer Discretionary,sic
+VFF,Consumer Staples,sic
+VFS,Consumer Discretionary,sic
+VG,Utilities,sic
+VGM,unknown,none
+VGZ,Materials,sic
+VHC,Financials,sic
+VHI,Materials,sic
+VIA,Information Technology,sic
+VIAV,Information Technology,sic
+VICI,Real Estate,gics
+VICR,Information Technology,sic
+VIK,Industrials,sic
+VIOT,Consumer Discretionary,sic
+VIP,Financials,sic
+VIR,Health Care,sic
+VIRT,Financials,sic
+VISN,Information Technology,sic
+VITL,Consumer Staples,sic
+VIV,Communication Services,sic
+VIVO,Financials,sic
+VKI,unknown,none
+VKQ,unknown,none
+VKTX,Health Care,sic
+VLGEA,Consumer Staples,sic
+VLO,Energy,gics
+VLTO,Industrials,gics
+VLY,Financials,sic
+VMC,Materials,gics
+VMD,Health Care,sic
+VMI,Industrials,sic
+VMO,unknown,none
+VMRK,Real Estate,gics
+VNCE,Consumer Discretionary,sic
+VNDA,Health Care,sic
+VNET,Information Technology,sic
+VNO,Real Estate,sic
+VNOM,Energy,sic
+VNT,Information Technology,sic
+VOD,Communication Services,sic
+VOR,Health Care,sic
+VOXR,Materials,sic
+VOYA,Financials,sic
+VOYG,Industrials,sic
+VPG,Information Technology,sic
+VRA,Consumer Discretionary,sic
+VRDN,Health Care,sic
+VREX,Information Technology,sic
+VRNS,Information Technology,sic
+VRRM,Industrials,sic
+VRSA,Financials,sic
+VRSK,Industrials,gics
+VRSN,Information Technology,gics
+VRT,Industrials,gics
+VRTS,Financials,sic
+VRTX,Health Care,gics
+VSA,unknown,sic
+VSAT,Communication Services,sic
+VSEC,Industrials,sic
+VSH,Information Technology,sic
+VST,Utilities,gics
+VSTM,Health Care,sic
+VSTS,unknown,sic
+VSXY,Consumer Discretionary,sic
+VTEX,Information Technology,sic
+VTOL,Industrials,sic
+VTR,Real Estate,gics
+VTRS,Health Care,gics
+VTS,Energy,sic
+VUZI,Information Technology,sic
+VVR,unknown,none
+VVV,Energy,sic
+VVX,Industrials,sic
+VYGR,Health Care,sic
+VYX,Information Technology,sic
+VZ,Communication Services,gics
+VZLA,Materials,sic
+W,Consumer Discretionary,sic
+WAB,Industrials,gics
+WABC,Financials,sic
+WAFD,Financials,sic
+WAL,Financials,sic
+WASH,Financials,sic
+WAT,Health Care,gics
+WATT,Information Technology,sic
+WAY,Information Technology,sic
+WB,Information Technology,sic
+WBI,Energy,sic
+WBTN,Communication Services,sic
+WCC,Industrials,sic
+WCCB,Financials,sic
+WCN,Industrials,sic
+WD,Financials,sic
+WDAY,Information Technology,gics
+WDC,Information Technology,gics
+WDFC,Materials,sic
+WDI,unknown,none
+WEC,Utilities,gics
+WELL,Real Estate,gics
+WEN,Consumer Discretionary,sic
+WERN,Industrials,sic
+WES,Utilities,sic
+WEST,Consumer Staples,sic
+WEX,Industrials,sic
+WEYS,unknown,sic
+WF,Financials,sic
+WFC,Financials,gics
+WFG,Materials,sic
+WFRD,Industrials,sic
+WGO,Consumer Discretionary,sic
+WGS,Health Care,sic
+WH,Consumer Discretionary,sic
+WHD,Industrials,sic
+WHG,Financials,sic
+WHR,Consumer Discretionary,sic
+WIA,unknown,none
+WINA,Consumer Discretionary,sic
+WING,Consumer Discretionary,sic
+WIT,Information Technology,sic
+WIW,unknown,none
+WIX,Information Technology,sic
+WK,Information Technology,sic
+WKC,Energy,sic
+WKHS,Consumer Discretionary,sic
+WLDN,Industrials,sic
+WLFC,Industrials,sic
+WLK,Materials,sic
+WLKP,Materials,sic
+WLY,Communication Services,sic
+WM,Industrials,gics
+WMB,Energy,gics
+WMG,Consumer Discretionary,sic
+WMK,Consumer Staples,sic
+WMS,Consumer Discretionary,sic
+WMT,Consumer Staples,gics
+WNC,Consumer Discretionary,sic
+WNEB,Financials,sic
+WOLF,Information Technology,sic
+WOOF,Consumer Discretionary,sic
+WOR,Materials,sic
+WPC,Real Estate,sic
+WPM,Materials,sic
+WPP,Industrials,sic
+WRAP,Industrials,sic
+WRB,Financials,gics
+WRBY,Health Care,sic
+WRD,Information Technology,sic
+WRLD,Financials,sic
+WS,Materials,sic
+WSBC,Financials,sic
+WSBF,Financials,sic
+WSC,Industrials,sic
+WSFS,Financials,sic
+WSM,Consumer Discretionary,gics
+WSO,Industrials,sic
+WST,Health Care,gics
+WT,Financials,sic
+WTBA,Financials,sic
+WTFC,Financials,sic
+WTI,Energy,sic
+WTM,Financials,sic
+WTRG,Utilities,sic
+WTS,Industrials,sic
+WTTR,Energy,sic
+WTW,Financials,gics
+WU,Industrials,sic
+WULF,Financials,sic
+WVE,Health Care,sic
+WW,unknown,sic
+WWD,Industrials,sic
+WWR,Materials,sic
+WWW,Consumer Discretionary,sic
+WY,Real Estate,gics
+WYFI,Financials,sic
+WYNN,Consumer Discretionary,gics
+XAIR,Health Care,sic
+XBIT,Health Care,sic
+XEL,Utilities,gics
+XENE,Health Care,sic
+XERS,Health Care,sic
+XFLT,unknown,none
+XFOR,Health Care,sic
+XGN,Health Care,sic
+XGPU,Financials,sic
+XHR,Consumer Discretionary,sic
+XIFR,Utilities,sic
+XMTR,Industrials,sic
+XNCR,Health Care,sic
+XNET,Information Technology,sic
+XOM,Energy,gics
+XP,Financials,sic
+XPEL,Industrials,sic
+XPER,Information Technology,sic
+XPO,Industrials,sic
+XPOF,Consumer Discretionary,sic
+XPRO,Energy,sic
+XRAY,Health Care,sic
+XRN,Real Estate,sic
+XRPN,Financials,sic
+XRX,Information Technology,sic
+XTIA,Information Technology,sic
+XXI,Financials,sic
+XYL,Industrials,gics
+XYZ,Financials,gics
+XZO,Information Technology,sic
+YARW,Health Care,sic
+YDES,Health Care,sic
+YDKG,Financials,sic
+YELP,unknown,sic
+YETI,Consumer Discretionary,sic
+YEXT,Information Technology,sic
+YI,Consumer Staples,sic
+YMM,Information Technology,sic
+YORW,Utilities,sic
+YOU,Information Technology,sic
+YPF,Energy,sic
+YUM,Consumer Discretionary,gics
+YUMC,Consumer Discretionary,sic
+Z,Industrials,sic
+ZBH,Health Care,gics
+ZBIO,Health Care,sic
+ZBRA,Information Technology,gics
+ZD,Communication Services,sic
+ZETA,Information Technology,sic
+ZG,Industrials,sic
+ZGN,Consumer Discretionary,sic
+ZIM,Industrials,sic
+ZION,Financials,sic
+ZIP,Information Technology,sic
+ZKIN,Industrials,sic
+ZLAB,Health Care,sic
+ZM,Information Technology,sic
+ZNTL,Health Care,sic
+ZS,Information Technology,sic
+ZSQR,Financials,sic
+ZTR,unknown,none
+ZTS,Health Care,gics
+ZUMZ,Consumer Discretionary,sic
+ZVRA,Health Care,sic
+ZWS,Industrials,sic
+ZYME,Health Care,sic

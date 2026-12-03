@@ -25,6 +25,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+GAP_DAYS = 3
 
 def fetch_all(symbols, cache_dir, workers: int = 4, downloader=None, every: int = 100) -> dict:
     """-> {symbol: 'cached' | 'ok' | 'empty' | 'error'}. `downloader(symbol, cache_dir)` defaults to env.data_us.download_one."""
@@ -49,10 +50,11 @@ def real_price_and_dollar_volume(h: pd.DataFrame) -> tuple[pd.Series, pd.Series]
     return h["Close"] * after, h["Close"] * h["Volume"]
 
 
-def liquidity(prices_dir, symbols, start="2000-01-01", min_price=2.0, min_dollar_volume=1e6, window=60):
-    """-> (tradable bool frame dates x symbols, summary frame). Only symbols with a cached file are included."""
+def liquidity(prices_dir, symbols, start="2000-01-01", min_price=2.0, min_dollar_volume=1e6, window=60, return_dv=False):
+    """-> (tradable bool frame dates x symbols, summary frame); with return_dv also the median-dollar-volume frame as a third value.
+    Only symbols with a cached file are included."""
     prices_dir = Path(prices_dir)
-    flags, rows = {}, []
+    flags, rows, dvs = {}, [], {}
     need = int(round(window * 2 / 3))
     for s in symbols:
         f = prices_dir / f"{s}.pkl"
@@ -68,9 +70,19 @@ def liquidity(prices_dir, symbols, start="2000-01-01", min_price=2.0, min_dollar
         med = dv.rolling(window, min_periods=need).median()
         ok = (px >= min_price) & (med >= min_dollar_volume)
         flags[s] = ok
+        dvs[s] = med
         rows.append(dict(symbol=s, first=px.index[0].date(), last=px.index[-1].date(), days=len(px), last_price=float(px.iloc[-1]),
                          median_dollar_volume=float(med.iloc[-1]) if np.isfinite(med.iloc[-1]) else np.nan, tradable_days=int(ok.sum())))
-    tradable = pd.DataFrame(flags).sort_index().fillna(False).astype(bool) if flags else pd.DataFrame()
+    if flags:
+        # A stock with no bar on a day when others have one (today's half-formed rows, a short data gap) keeps its last status for up to
+        # 3 days, then drops out: otherwise the newest column is mostly "not tradable" just because most rows are not in yet.
+        frame = pd.DataFrame({k: v.astype(float) for k, v in flags.items()}).sort_index().ffill(limit=GAP_DAYS)
+        tradable = frame.fillna(0.0).astype(bool)
+    else:
+        tradable = pd.DataFrame()
+    if return_dv:
+        dvm = pd.DataFrame(dvs).sort_index().reindex(tradable.index) if dvs else pd.DataFrame()
+        return tradable, pd.DataFrame(rows), dvm
     return tradable, pd.DataFrame(rows)
 
 

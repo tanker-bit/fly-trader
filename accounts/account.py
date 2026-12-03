@@ -39,8 +39,9 @@ class Fill:
 
 class Account:
     def __init__(self, universe: Universe, cash: float = START_CASH, cost_bps: float = 10.0, fractional: bool = False,
-                 strict: bool = False):
+                 strict: bool = False, liquidity=None):
         self.universe = universe
+        self.liquidity = liquidity                # accounts.liquidity.Liquidity or None (flat cost, no size limit)
         self.start_cash = float(cash)
         self.cash = float(cash)
         self.cost = float(cost_bps) / 1e4
@@ -75,6 +76,19 @@ class Account:
             return self._reject(date, t, side, shares, price, why)
         return None
 
+    def _cost(self, date, t, value) -> float:
+        return self.cost if self.liquidity is None else self.liquidity.cost(date, t, value)
+
+    def _limit(self, date, t, price, shares):
+        """Shares capped by the stock's daily volume limit (whole shares unless fractional)."""
+        if self.liquidity is None:
+            return shares
+        mv = self.liquidity.max_value(date, t)
+        if mv is None:
+            return shares
+        cap = mv / price
+        return min(shares, cap if self.fractional else float(math.floor(cap + EPS)))
+
     # ---------------------------------------------------------------- trading
     def buy_shares(self, date, ticker, shares, price) -> Fill:
         t = str(ticker).upper()
@@ -82,8 +96,11 @@ class Account:
         if bad:
             return bad
         shares = float(round(shares)) if not self.fractional else float(shares)
+        shares = self._limit(date, t, price, shares)
+        if shares < (EPS if self.fractional else 1.0):
+            return self._reject(date, t, "BUY", 0.0, price, "above the daily volume limit")
         value = shares * price
-        fee = value * self.cost
+        fee = value * self._cost(date, t, value)
         if value + fee > self.cash + EPS:
             return self._reject(date, t, "BUY", shares, price, "not enough cash")
         old = self.pos.get(t, 0.0)
@@ -100,7 +117,7 @@ class Account:
         """Spend up to `dollars` (fee included) on whole shares. Rejected if not even one share fits."""
         if not _num(price) or price <= 0 or not _num(dollars) or dollars <= 0:
             return self._reject(date, ticker, "BUY", 0.0, price, "bad price" if not _num(price) or price <= 0 else "bad amount")
-        per = price * (1.0 + self.cost)
+        per = price * (1.0 + self._cost(date, str(ticker).upper(), dollars))
         shares = dollars / per if self.fractional else math.floor(dollars / per + EPS)
         if shares <= 0:
             return self._reject(date, ticker, "BUY", 0.0, price, "amount below one share")
@@ -118,8 +135,11 @@ class Account:
         if shares > held + EPS:
             return self._reject(date, t, "SELL", shares, price, "cannot sell more than held: shorting is not allowed")
         shares = min(shares, held)
+        shares = self._limit(date, t, price, shares)
+        if shares < (EPS if self.fractional else 1.0):
+            return self._reject(date, t, "SELL", 0.0, price, "above the daily volume limit")
         value = shares * price
-        fee = value * self.cost
+        fee = value * self._cost(date, t, value)
         realized = (price - self.avg_cost[t]) * shares
         self._reduce(t, shares)
         self.cash += value - fee
