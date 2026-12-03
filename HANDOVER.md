@@ -22,7 +22,7 @@ A research project that simulates the real fruit-fly mushroom-body connectome (h
 - Account (website read, 2026-12-03 16:41): value **$100,222**, cash **$4,515**, buying power $52,368, **25 holdings**, 0 open orders. ETF core is 35% of value.
 - Every run since 11-30 has planned **no orders**. That is expected: the hold policy rebalances fully every **63 trading days** (about early March 2027) and refills empty slots every **21 trading days** (about the end of December 2026, which may buy into the empty DVA slot). Stop-losses are checked daily, so a sell can happen any day.
 - The next order will be the bot's **first sell** (from a stop or a rebalance) or its first refill buy. Watch that run.
-- The last trading run was on the lab PC on 2026-12-03 at 16:48: no orders. Policy memory is as of 2026-12-03 (section 8).
+- The last trading run was on the lab PC on 2026-12-03 at 16:48: no orders. Policy memory is as of 2026-12-03 (section 9).
 
 **Git**
 - `https://github.com/tanker-bit/fly-trader`, branch `main`. As of this file, `main` = `origin/main` plus this handover commit (if pushed). Commit author is `tanker-bit`.
@@ -118,8 +118,35 @@ Run the last two lines in the folder **above** the repo. `requirements.txt` list
 
 ---
 
-## 7. Open tasks (priority order)
+## 7. NEXT GOAL (stated by the user, 2026-12-03)
 
+> **Get the fly to buy any and all stocks that Investopedia allows, except leveraged ETFs and options.**
+
+Today the fly picks only from the **S&P 500** (about 500 names, from `data_live/universe`), plus a short hand-made list of plain ETFs (`APPROVED_ETFS` in `accounts/instruments.py`). The goal is to widen that to everything the game lets you buy.
+
+**What the game allows** (`docs/investopedia_game_rules.md`): US-listed stocks and ETFs, no commission, no minimum price (penny stocks are allowed), no volume or diversification limits. Options, shorting and margin are available in the game, but the fly stays **long-only and cash-only** (no options, no shorting, no margin).
+
+**What already exists to build on**
+- `experiments/build_us_universe.py`, `fetch_us_prices.py`, `fetch_us_sec.py`, `build_us_panel.py`, `env/panel_us.py`: a US-wide universe (about 4,680 tradable common stocks on NYSE, Nasdaq and NYSE American), prices, SEC fundamentals for about 3,694 companies, and a chunked panel (10.3M rows).
+- `accounts/liquidity.py` (U5): spread and impact costs plus our own cap of 5% of daily dollar volume. It is **our** safety rule, not a game rule.
+- `broker/availability.py`: checks whether the game offers a symbol. Only 50 have been checked so far (`data_us/game_availability.csv`). A full run over about 4,630 stocks takes about 2.5 hours.
+- `accounts/instruments.py` already refuses leveraged, inverse and volatility ETFs everywhere.
+
+**Work to do (suggested order)**
+1. **Availability:** run the full check over the US universe and all candidate ETFs, then save the game's list. Re-check symbols that fail once, because rate limits and network errors look like "not offered". Handle the spellings the game uses (BRK.B vs BRK-B).
+2. **Instruments:** replace the fixed ETF list with "every ETF the game offers, minus leveraged ones". `instruments.py` also blocks **inverse and volatility** products today. **Ask the user** whether those stay blocked, since the goal names only leveraged ETFs. Keep the ETF-core rule (at least 30% in broad ETFs) unless the user changes it.
+3. **Daily universe:** make `broker/daily_run.py` and `tournament/live*.py` score the whole offered universe instead of the S&P 500 list. Live price refresh grows from 506 to about 5,000 symbols, so check Yahoo's speed and rate limits.
+4. **Scoring outside the S&P 500:** the `league_v8` flies were trained on the S&P 500 panel only, so scoring small caps uses them outside what they learned. Options: score with the current flies anyway, or retrain a league on the US panel. The US-panel baselines found nothing beats chance, so tell the user this plainly; it is their call.
+5. **Penny stocks and liquidity:** the game allows them; our liquidity filter and 5% volume cap keep them out. **Ask the user** whether to keep a floor (minimum price or dollar volume) or allow everything.
+6. **Tests:** cover the new universe, the instrument rules (leveraged ETFs and options are never tradable), and a preview run on the real site (`--preview-only`) before the first real run with the wider universe.
+
+Rules still apply: long-only, cash-only, whole shares, the fly places orders through the autopilot, and never `--final`.
+
+---
+
+## 8. Open tasks (priority order)
+
+0. **The next goal in section 7.**
 1. **Watch the first sell or refill.** Check `orders\autopilot.log`, the plan, and the website's Portfolio and Order Status afterwards.
 2. **Fix the trade log `detail` column** (`broker/trade_ui.py`). On submit it records the cookie banner text ("By clicking 'Accept All Cookies'...") instead of the site's confirmation. Fills are only confirmed by the next account read. Test on `tests/fake_trade_page.html`, never on the real site.
 3. **DVA failed on 2026-11-30** (`Failed to execute trade: TypeError: Cannot destructure property 'data' ... as it is null`). It is not in the policy memory, so nothing is out of sync. Ask the user whether to retry it before the 21-day refill.
@@ -129,7 +156,7 @@ Run the last two lines in the folder **above** the repo. `requirements.txt` list
 
 ---
 
-## 8. Log of this session (lab PC, 2026-12-03)
+## 9. Log of this session (lab PC, 2026-12-03)
 
 - Handovers audited and corrected (they wrongly said no real order was ever placed).
 - README rewritten with an About section; the root decluttered (CSVs to `reports/tables/`, one-offs to `archive/`). Commit `c9807fb`, pushed to `origin/main`.
