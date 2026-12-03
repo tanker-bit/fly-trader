@@ -16,7 +16,7 @@ other on the same day; their size means nothing on its own.
 
 X must hold exactly what the league trained on: every column in cfg["feats"], already ranked across stocks to [-1, 1], no gaps
 (unknown fundamentals as 0, as in the hybrid panel). Anything else raises instead of quietly scoring garbage. Building X for today
-is V4b-2. Reminder from the research: no tradable edge has been shown (see docs/handover/PROJECT_HANDOVER_CURRENT.md section 1).
+is V4b-2. Reminder from the research: no tradable edge has been shown (see HANDOVER.md section 1).
 """
 from __future__ import annotations
 

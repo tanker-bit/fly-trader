@@ -88,7 +88,8 @@ fly-trader/
 ├── third_party/     modified copy of investopedia_simulator_api (MIT)
 ├── league_v7/ league_v8/   saved league configs
 ├── reports/         evaluation reports; tables/ holds result CSVs
-├── docs/            game rules, library notes, handover/ (project history), images/
+├── docs/            game rules, library notes, images/
+├── HANDOVER.md      current state and instructions for the next maintainer
 ├── previews/        renderer preview images
 ├── archive/         one-off patch scripts and old backups, kept for history
 └── run_autopilot.cmd   daily launcher for a Windows scheduled task
