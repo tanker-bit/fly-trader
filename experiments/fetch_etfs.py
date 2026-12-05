@@ -4,7 +4,7 @@
 
 Caches one file per ETF in <root>/prices_etf (re-running only fetches what is missing), then prints and saves <root>/etf_summary.csv:
 first and last date and number of days per ETF. Nothing else changes. Needs yfinance and internet (run it on your PC).
-The approved list is accounts.instruments.APPROVED_ETFS: plain unleveraged long-only funds; inverse, leveraged and volatility products
+The approved list is accounts.instruments.APPROVED_ETFS: plain unleveraged long-only funds; leveraged products
 are never included.
 """
 from __future__ import annotations

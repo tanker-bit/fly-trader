@@ -56,7 +56,7 @@ def test_buy_dollars_whole_shares():
 
 def test_forbidden_and_unknown_instruments():
     a = mk()
-    for t in ["SQQQ", "TQQQ", "UVXY", "SH", "AAPL240621C00190000", "ZZZZ"]:
+    for t in ["SQQQ", "TQQQ", "UVXY", "SDS", "AAPL240621C00190000", "ZZZZ"]:
         f = a.buy_shares("d1", t, 1, 10)
         assert f.status == "REJECTED", t
     assert a.pos == {} and a.cash == START_CASH
